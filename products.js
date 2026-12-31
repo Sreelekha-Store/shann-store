@@ -780,6 +780,106 @@
       ]
     },
     {
+      baseId: "iqoo-z10",
+      asin: "B0F2HCGXTB",
+      name: "iQOO Z10 5G",
+      brand: "iQOO",
+      series: "Z Series",
+      category: "z-series",
+      badge: "Available Today",
+      display: "6.77\" AMOLED (120Hz)",
+      chip: "Snapdragon 7s Gen 3",
+      camera: "50MP OIS Camera",
+      battery: "7,300 mAh • 90W FlashCharge",
+      rating: 4.6,
+      reviews: 4120,
+      accent: "#0f172a",
+      variants: [
+        { ram: "8GB", storage: "128GB", color: "Stellar Black", price: 18999, mrp: 21999 },
+        { ram: "12GB", storage: "256GB", color: "Stellar Black", price: 20998, mrp: 25999 }
+      ]
+    },
+    {
+      baseId: "oneplus-nord-4-in",
+      asin: "B0D7VGCPDL",
+      name: "OnePlus Nord 4 5G",
+      brand: "OnePlus",
+      series: "Nord",
+      category: "neo",
+      badge: "Available Today",
+      display: "6.74\" 1.5K AMOLED (120Hz)",
+      chip: "Snapdragon 7+ Gen 3",
+      camera: "50MP Sony LYT-600 OIS",
+      battery: "5,500 mAh • 100W SUPERVOOC",
+      rating: 4.6,
+      reviews: 8240,
+      accent: "#1e293b",
+      variants: [
+        { ram: "8GB", storage: "256GB", color: "Obsidian Midnight", price: 26998, mrp: 32999 },
+        { ram: "12GB", storage: "256GB", color: "Obsidian Midnight", price: 29998, mrp: 35999 }
+      ]
+    },
+    {
+      baseId: "redmi-a4-5g-in",
+      asin: "B0DLW1L5PR",
+      name: "Redmi A4 5G",
+      brand: "Xiaomi",
+      series: "Redmi",
+      category: "budget",
+      badge: "Best Budget 5G",
+      display: "6.88\" HD+ (120Hz)",
+      chip: "Snapdragon 4s Gen 2",
+      camera: "50MP Dual AI Camera",
+      battery: "5,160 mAh • 18W",
+      rating: 4.3,
+      reviews: 19400,
+      accent: "#0f172a",
+      variants: [
+        { ram: "4GB", storage: "64GB", color: "Starry Black", price: 8498, mrp: 10999 },
+        { ram: "4GB", storage: "128GB", color: "Sparkle Purple", price: 9498, mrp: 11999 }
+      ]
+    },
+    {
+      baseId: "iphone-16e-in",
+      asin: "",
+      name: "Apple iPhone 16e",
+      brand: "Apple",
+      series: "Flagship",
+      category: "flagship",
+      badge: "Available Today",
+      display: "6.1\" Super Retina XDR OLED",
+      chip: "Apple A18 + C1 Modem",
+      camera: "48MP 2-in-1 Fusion Camera",
+      battery: "Up to 26 hrs video playback",
+      rating: 4.7,
+      reviews: 2150,
+      accent: "#1e293b",
+      variants: [
+        { ram: "8GB", storage: "128GB", color: "Black", price: 52999, mrp: 59900 },
+        { ram: "8GB", storage: "256GB", color: "White", price: 62999, mrp: 69900 }
+      ]
+    },
+    {
+      baseId: "iphone-17-in",
+      asin: "",
+      name: "Apple iPhone 17",
+      brand: "Apple",
+      series: "Flagship",
+      category: "flagship",
+      badge: "New Gen",
+      display: "6.3\" ProMotion OLED (120Hz)",
+      chip: "Apple A19",
+      camera: "48MP Dual Fusion System",
+      battery: "All-day battery + USB-C",
+      rating: 4.9,
+      reviews: 1640,
+      accent: "#2563eb",
+      variants: [
+        { ram: "8GB", storage: "256GB", color: "Black", price: 82900, mrp: 82900 },
+        { ram: "12GB", storage: "256GB", color: "Pro Max Titanium", price: 144900, mrp: 149900 }
+      ]
+    },
+    {
       baseId: "nothing-2a-in",
       asin: "",
       name: "Nothing Phone (2a) 5G",
