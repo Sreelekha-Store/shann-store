@@ -350,9 +350,10 @@
         </div>
 
         <div class="form-group">
-          <label for="manualImageUrl">Amazon Product Image URL (optional)</label>
+          <label for="manualImageUrl">Amazon Product Image URL or Upload Photo (optional)</label>
           <input type="url" id="manualImageUrl" placeholder="https://m.media-amazon.com/images/I/..." />
-          <small class="field-hint">Right-click the product image on Amazon.in → Copy Image Address (or use SiteStripe).</small>
+          <input type="file" id="manualImageFile" accept="image/*" style="margin-top:0.35rem" />
+          <small class="field-hint">Paste an Amazon.in image address (SiteStripe / Copy Image Address) or upload a cropped mobile photo.</small>
           <div id="manualImagePreview" class="image-preview-box" hidden></div>
         </div>
 

@@ -769,7 +769,10 @@
         : "Enter a valid Amazon.in /dp/ URL or 10-character ASIN.";
     });
 
+    let uploadedImageDataUrl = null;
+
     $("#manualImageUrl").addEventListener("input", (e) => {
+      uploadedImageDataUrl = null;
       const url = e.target.value.trim();
       const box = $("#manualImagePreview");
       if (!url) {
@@ -779,6 +782,20 @@
       }
       box.hidden = false;
       box.innerHTML = `<img src="${escapeHtml(url)}" alt="Image preview" onerror="this.replaceWith(Object.assign(document.createElement('small'),{textContent:'Could not load image from this URL.'}))" />`;
+    });
+
+    $("#manualImageFile").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedImageDataUrl = String(reader.result || "");
+        $("#manualImageUrl").value = "";
+        const box = $("#manualImagePreview");
+        box.hidden = false;
+        box.innerHTML = `<img src="${escapeHtml(uploadedImageDataUrl)}" alt="Uploaded mobile preview" />`;
+      };
+      reader.readAsDataURL(file);
     });
 
     $("#manualForm").addEventListener("submit", async (e) => {
@@ -794,7 +811,7 @@
         price: $("#manualPrice").value ? Number($("#manualPrice").value) : null,
         originalPrice: $("#manualOriginalPrice").value ? Number($("#manualOriginalPrice").value) : null,
         rating: $("#manualRating").value ? Number($("#manualRating").value) : null,
-        imageUrl: $("#manualImageUrl").value.trim() || null,
+        imageUrl: uploadedImageDataUrl || $("#manualImageUrl").value.trim() || null,
         highlights: $("#manualHighlights").value.split(",").map((s) => s.trim()).filter(Boolean)
       };
 
@@ -822,6 +839,7 @@
           localStorage.setItem(STORAGE_KEYS.LOCAL_MANUAL, JSON.stringify(existing));
         }
 
+        uploadedImageDataUrl = null;
         $("#manualForm").reset();
         $("#manualImagePreview").hidden = true;
         $("#manualImagePreview").innerHTML = "";
