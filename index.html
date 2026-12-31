@@ -3,32 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShannTech — Curated Mobiles &amp; Top Brand Electronics | Amazon Associate Store</title>
-  <meta name="description" content="Shop curated flagship smartphones and top brand electronics with verified specs, side-by-side comparisons, and direct Amazon Associate deals." />
+  <title>ShannTech — Amazon.in Associates Storefront</title>
+  <meta name="description" content="ShannTech Amazon.in Associates storefront powered by the official Amazon Creators API." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- Amazon Associate Disclosure Top Bar -->
-  <div class="disclosure-bar" role="region" aria-label="Amazon Associate Disclosure and Marketplace Settings">
+  <div class="disclosure-bar" role="region" aria-label="Amazon Associate Disclosure and Settings">
     <div class="container disclosure-inner">
       <p class="disclosure-text">
-        <strong>Amazon Associate Disclosure:</strong> As an Amazon Associate, we earn from qualifying purchases.
+        <strong>Amazon Associate Disclosure:</strong> As an Amazon Associate, I earn from qualifying purchases.
         <span class="tag-pill" id="activeTagBadge">Tag: <code>tharun36901-21</code></span>
       </p>
       <div class="disclosure-controls">
-        <label class="marketplace-label" for="marketplaceSelect">
-          <span class="sr-only">Amazon Marketplace</span>
-          <select id="marketplaceSelect" class="select-compact" aria-label="Amazon Marketplace">
-            <option value="amazon.in" selected>🇮🇳 amazon.in</option>
-            <option value="amazon.com">🇺🇸 amazon.com</option>
-            <option value="amazon.co.uk">🇬🇧 amazon.co.uk</option>
-            <option value="amazon.de">🇩🇪 amazon.de</option>
-            <option value="amazon.ca">🇨🇦 amazon.ca</option>
-          </select>
-        </label>
-        <button type="button" class="btn-link-sm" id="openAffiliateSettingsBtn">
-          ⚙ Affiliate Settings
-        </button>
+        <span class="marketplace-badge">🇮🇳 amazon.in</span>
+        <button type="button" class="btn-link-sm" id="openApiModalBtn">⚡ Creators API</button>
+        <button type="button" class="btn-link-sm" id="openAffiliateSettingsBtn">⚙ Settings</button>
       </div>
     </div>
   </div>
@@ -42,13 +32,13 @@
       </a>
 
       <form class="search-form" role="search" id="searchForm" onsubmit="return false;">
-        <label for="searchInput" class="sr-only">Search mobiles, brands, or ASIN</label>
+        <label for="searchInput" class="sr-only">Filter catalog by title, brand, or ASIN</label>
         <span class="search-icon" aria-hidden="true">🔍</span>
         <input
           type="search"
           id="searchInput"
           class="search-input"
-          placeholder="Search iPhone, Galaxy, Sony, ASIN (press /)..."
+          placeholder="Filter loaded products by name, brand, or ASIN (press /)..."
           autocomplete="off"
         />
         <button type="button" class="search-clear" id="clearSearchBtn" hidden aria-label="Clear search">✕</button>
@@ -61,8 +51,8 @@
         <button type="button" class="btn btn-ghost" id="openCompareBtn" aria-label="Compare products">
           ⇄ <span class="hide-sm">Compare</span> <span class="count-badge" id="compareCount">0</span>
         </button>
-        <button type="button" class="btn btn-primary" id="openImportBtn">
-          + <span class="hide-sm">Import Amazon</span>
+        <button type="button" class="btn btn-primary" id="openManualBtn">
+          + <span class="hide-sm">Add Product</span>
         </button>
         <button type="button" class="btn btn-icon" id="themeToggleBtn" aria-label="Toggle color theme" title="Toggle light/dark theme">
           <span id="themeIcon">🌓</span>
@@ -76,37 +66,40 @@
     <section class="hero" aria-labelledby="heroHeading">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="hero-eyebrow">Official Amazon.in Associate Store (tharun36901-21)</span>
+          <span class="hero-eyebrow">Amazon.in Associates Store • Tag: tharun36901-21</span>
           <h1 id="heroHeading" class="hero-title">
-            Curated Amazon.in 5G Mobiles, <span class="gradient-text">Ready to Buy.</span>
+            Verified Amazon.in Deals, <span class="gradient-text">Live &amp; Transparent.</span>
           </h1>
           <p class="hero-subtitle">
-            Hand-picked iQOO, POCO, vivo, Motorola, Realme, OPPO, Samsung, Redmi, and Apple iPhone deals—all linked directly to Amazon.in with your Associate ID.
+            Powered by the official Amazon Creators API (SearchItems, GetItems, GetVariations) with unique ASINs, real Amazon product imagery, and manual affiliate product support.
           </p>
           <div class="hero-cta-group">
-            <a href="#catalog" class="btn btn-primary btn-lg" data-quick-cat="budget">Shop Under ₹20,000</a>
-            <a href="#catalog" class="btn btn-secondary btn-lg" data-quick-cat="all">Browse All 16 Mobiles</a>
+            <button type="button" class="btn btn-primary btn-lg" id="heroApiBtn">Query Amazon Creators API</button>
+            <button type="button" class="btn btn-secondary btn-lg" id="heroManualBtn">+ Add Manual Product</button>
           </div>
           <ul class="hero-stats" aria-label="Store highlights">
-            <li><strong>16</strong> Verified Listings</li>
-            <li><strong>9</strong> Top Brands</li>
-            <li><strong>100%</strong> Amazon.in Checkout</li>
+            <li><strong id="statTotalCount">0</strong> Verified Products</li>
+            <li><strong>6</strong> Categories</li>
+            <li><strong>amazon.in</strong> Direct Checkout</li>
           </ul>
         </div>
 
-        <aside class="spotlight-card" id="spotlightCard" aria-label="Featured Deal of the Day">
-          <!-- Populated dynamically by app.js -->
+        <aside class="spotlight-card" id="spotlightCard" aria-label="Featured Product">
+          <!-- Populated dynamically from verified products -->
         </aside>
       </div>
     </section>
 
+    <!-- API Status Banner -->
+    <div class="container">
+      <div id="apiStatusBanner" class="api-banner" hidden role="status"></div>
+    </div>
+
     <!-- Brand Quick Filter Strip -->
-    <section class="brands-strip" aria-label="Top Brands">
+    <section class="brands-strip" aria-label="Brands">
       <div class="container brands-inner">
-        <span class="brands-label">Top Brands:</span>
-        <div class="brand-pills" id="brandPills" role="group" aria-label="Filter by brand">
-          <!-- Populated dynamically -->
-        </div>
+        <span class="brands-label">Brands:</span>
+        <div class="brand-pills" id="brandPills" role="group" aria-label="Filter by brand"></div>
       </div>
     </section>
 
@@ -115,8 +108,8 @@
       <div class="container">
         <div class="catalog-header">
           <div>
-            <h2 id="catalogHeading" class="section-title">Imported Amazon Catalog</h2>
-            <p class="section-subtitle" id="resultsSummary">Showing all curated products</p>
+            <h2 id="catalogHeading" class="section-title">Amazon.in Catalog</h2>
+            <p class="section-subtitle" id="resultsSummary">Loading products...</p>
           </div>
 
           <div class="sort-controls">
@@ -124,15 +117,15 @@
               Price:
               <select id="priceFilter" class="select-control">
                 <option value="all">All Prices</option>
-                <option value="under25k">Under ₹25,000</option>
-                <option value="25kto70k">₹25,000 – ₹70,000</option>
-                <option value="over70k">₹70,000+</option>
+                <option value="under20k">Under ₹20,000</option>
+                <option value="20kto50k">₹20,000 – ₹50,000</option>
+                <option value="over50k">₹50,000+</option>
               </select>
             </label>
             <label for="sortSelect" class="control-label">
               Sort:
               <select id="sortSelect" class="select-control">
-                <option value="featured">Featured</option>
+                <option value="featured">Latest Added</option>
                 <option value="discount">Biggest Discount</option>
                 <option value="rating">Top Rated</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -143,24 +136,28 @@
         </div>
 
         <!-- Category Tabs -->
-        <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Mobile Price Categories">
-          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="all">All Mobiles</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="budget">💰 Under ₹20,000</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="midrange">⚡ ₹20,000 – ₹45,000</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="flagship">🏆 Flagship (₹45,000+)</button>
+        <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Product Categories">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="all">All Categories</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="mobiles">📱 Mobiles</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="laptops">💻 Laptops</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="electronics">🔌 Electronics</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="accessories">🎧 Accessories</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="clothing">👕 Clothing</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="groceries">🛒 Groceries</button>
         </div>
 
         <!-- Product Grid -->
-        <div class="product-grid" id="productGrid" aria-live="polite">
-          <!-- Product cards injected by app.js -->
-        </div>
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
 
         <!-- Empty State -->
         <div class="empty-state" id="emptyState" hidden>
-          <p class="empty-icon" aria-hidden="true">🔎</p>
-          <h3>No matching products found</h3>
-          <p>Try clearing your search or switching category/brand filters, or import a product directly from Amazon.</p>
-          <button type="button" class="btn btn-primary" id="resetFiltersBtn">Reset All Filters</button>
+          <p class="empty-icon" aria-hidden="true">📦</p>
+          <h3 id="emptyTitle">No products in catalog yet</h3>
+          <p id="emptyDesc">Import live products using the Amazon Creators API (once credentials are configured in your backend <code>.env</code>) or add a manual Amazon.in affiliate product by ASIN.</p>
+          <div style="display:flex;gap:0.65rem;justify-content:center;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" id="emptyManualBtn">+ Add Manual Product</button>
+            <button type="button" class="btn btn-secondary" id="resetFiltersBtn" hidden>Reset Filters</button>
+          </div>
         </div>
       </div>
     </section>
@@ -186,38 +183,38 @@
           <span class="brand-name">Shann<span class="brand-accent">Tech</span></span>
         </div>
         <p class="footer-disclosure">
-          <strong>Amazon Associates Program Disclosure:</strong> ShannTech is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com and affiliated international sites. As an Amazon Associate, we earn from qualifying purchases.
+          <strong>Amazon Associates Program Disclosure:</strong> ShannTech is a participant in the Amazon Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.in. As an Amazon Associate, I earn from qualifying purchases.
         </p>
         <p class="footer-note">
-          Product prices and availability are accurate as of the date/time indicated and are subject to change on Amazon. Any price and availability information displayed on Amazon at the time of purchase will apply.
+          Product prices and availability are accurate as of the date/time indicated and are subject to change on Amazon.in. Any price and availability information displayed on Amazon.in at the time of purchase will apply.
         </p>
         <p class="footer-note">
-          <strong>Contact &amp; Inquiries:</strong> <a href="mailto:tharunn9900@gmail.com">tharunn9900@gmail.com</a>
+          <strong>Contact:</strong> <a href="mailto:tharunn9900@gmail.com">tharunn9900@gmail.com</a>
         </p>
       </div>
       <div class="footer-links">
         <h4>Categories</h4>
         <ul>
-          <li><a href="#catalog" data-quick-cat="mobiles">Flagship Mobiles</a></li>
-          <li><a href="#catalog" data-quick-cat="audio">Noise-Canceling Audio</a></li>
-          <li><a href="#catalog" data-quick-cat="laptops">Laptops &amp; Tablets</a></li>
-          <li><a href="#catalog" data-quick-cat="gaming">Gaming &amp; OLED Monitors</a></li>
-          <li><a href="#catalog" data-quick-cat="accessories">Power &amp; Accessories</a></li>
+          <li><a href="#catalog" data-quick-cat="mobiles">Mobiles</a></li>
+          <li><a href="#catalog" data-quick-cat="laptops">Laptops</a></li>
+          <li><a href="#catalog" data-quick-cat="electronics">Electronics</a></li>
+          <li><a href="#catalog" data-quick-cat="accessories">Accessories</a></li>
+          <li><a href="#catalog" data-quick-cat="clothing">Clothing</a></li>
+          <li><a href="#catalog" data-quick-cat="groceries">Groceries</a></li>
         </ul>
       </div>
       <div class="footer-links">
         <h4>Associate Tools</h4>
         <ul>
-          <li><button type="button" class="footer-link-btn" id="footerSettingsBtn">Configure Associate Tag</button></li>
-          <li><button type="button" class="footer-link-btn" id="footerImportBtn">Import Product by ASIN / URL</button></li>
-          <li><button type="button" class="footer-link-btn" id="exportCatalogBtn">Export Catalog JSON</button></li>
-          <li><button type="button" class="footer-link-btn" id="resetCatalogBtn">Reset Imported Items</button></li>
+          <li><button type="button" class="footer-link-btn" id="footerApiBtn">Amazon Creators API</button></li>
+          <li><button type="button" class="footer-link-btn" id="footerManualBtn">Add Manual Product</button></li>
+          <li><button type="button" class="footer-link-btn" id="footerSettingsBtn">Affiliate Settings</button></li>
         </ul>
       </div>
     </div>
   </footer>
 
-  <!-- Quick Specs Modal -->
+  <!-- Product Detail Modal -->
   <dialog id="productModal" class="modal" aria-labelledby="modalTitle">
     <div class="modal-card modal-lg">
       <div class="modal-header">
@@ -250,81 +247,121 @@
     </div>
   </dialog>
 
-  <!-- Import from Amazon Modal -->
-  <dialog id="importModal" class="modal" aria-labelledby="importModalTitle">
+  <!-- Amazon Creators API Modal (SearchItems, GetItems, GetVariations) -->
+  <dialog id="apiModal" class="modal" aria-labelledby="apiModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 id="apiModalTitle">Amazon Creators API Operations</h3>
+        <button type="button" class="btn-icon modal-close" data-close-modal="apiModal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body form-stack">
+        <div id="apiModalStatus" class="api-banner" hidden></div>
+
+        <div class="category-tabs" id="apiOpTabs" role="tablist">
+          <button type="button" class="tab-btn active" data-api-op="search">SearchItems</button>
+          <button type="button" class="tab-btn" data-api-op="items">GetItems (ASINs)</button>
+          <button type="button" class="tab-btn" data-api-op="variations">GetVariations</button>
+        </div>
+
+        <form id="apiForm" class="form-stack">
+          <div class="form-group" id="apiQueryGroup">
+            <label for="apiInputValue" id="apiInputLabel">Search Keywords *</label>
+            <input type="text" id="apiInputValue" required placeholder="e.g., iQOO 5G mobile or Sony headphones" />
+            <small class="field-hint" id="apiInputHint">Queries Amazon.in via Creators API <code>/catalog/v1/searchItems</code>.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="apiCategory">Assign Storefront Category</label>
+            <select id="apiCategory">
+              <option value="mobiles">Mobiles</option>
+              <option value="laptops">Laptops</option>
+              <option value="electronics">Electronics</option>
+              <option value="accessories">Accessories</option>
+              <option value="clothing">Clothing</option>
+              <option value="groceries">Groceries</option>
+            </select>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" data-close-modal="apiModal">Close</button>
+            <button type="submit" class="btn btn-primary" id="apiSubmitBtn">Run Creators API</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Manual Affiliate Product Modal -->
+  <dialog id="manualModal" class="modal" aria-labelledby="manualModalTitle">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="importModalTitle">Import Product from Amazon</h3>
-        <button type="button" class="btn-icon modal-close" data-close-modal="importModal" aria-label="Close modal">✕</button>
+        <h3 id="manualModalTitle">Add Manual Amazon.in Product</h3>
+        <button type="button" class="btn-icon modal-close" data-close-modal="manualModal" aria-label="Close modal">✕</button>
       </div>
-      <form id="importForm" class="modal-body form-stack">
+      <form id="manualForm" class="modal-body form-stack">
         <p class="form-help">
-          Paste an Amazon product URL (e.g. <code>https://www.amazon.com/dp/B09XS7JWHH</code>) or enter a 10-character ASIN to add it to your affiliate storefront.
+          Add a real Amazon.in product using its unique 10-character ASIN until your Creators API credentials are approved. Leave optional fields blank rather than entering estimates.
         </p>
 
         <div class="form-group">
-          <label for="importUrl">Amazon Product URL or ASIN *</label>
-          <input type="text" id="importUrl" required placeholder="https://www.amazon.com/dp/B0... or B09XS7JWHH" />
-          <small class="field-hint" id="asinDetectedHint">ASIN will be auto-extracted from any Amazon URL.</small>
+          <label for="manualUrlOrAsin">Amazon.in Product URL or Unique ASIN *</label>
+          <input type="text" id="manualUrlOrAsin" required placeholder="https://www.amazon.in/dp/B0H1JG89ZB or B0H1JG89ZB" />
+          <small class="field-hint" id="asinDetectedHint">10-character ASIN will be extracted automatically.</small>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="importTitle">Product Title *</label>
-            <input type="text" id="importTitle" required placeholder="e.g., Apple AirPods Pro 2" />
+            <label for="manualTitle">Product Title *</label>
+            <input type="text" id="manualTitle" required placeholder="Exact product title from Amazon.in" />
           </div>
           <div class="form-group">
-            <label for="importBrand">Brand *</label>
-            <input type="text" id="importBrand" required placeholder="e.g., Apple" />
+            <label for="manualBrand">Brand</label>
+            <input type="text" id="manualBrand" placeholder="e.g., iQOO, Apple, Samsung" />
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="importCategory">Category *</label>
-            <select id="importCategory" required>
+            <label for="manualCategory">Category *</label>
+            <select id="manualCategory" required>
               <option value="mobiles">Mobiles</option>
-              <option value="audio">Audio</option>
-              <option value="laptops">Laptops &amp; Tablets</option>
-              <option value="gaming">Gaming &amp; Displays</option>
-              <option value="accessories">Accessories &amp; Cameras</option>
+              <option value="laptops">Laptops</option>
+              <option value="electronics">Electronics</option>
+              <option value="accessories">Accessories</option>
+              <option value="clothing">Clothing</option>
+              <option value="groceries">Groceries</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="importBadge">Badge (optional)</label>
-            <select id="importBadge">
-              <option value="Imported">Imported</option>
-              <option value="Best Seller">Best Seller</option>
-              <option value="Top Deal">Top Deal</option>
-              <option value="Editor's Pick">Editor's Pick</option>
-            </select>
+            <label for="manualRating">Amazon Rating (optional, 0–5)</label>
+            <input type="number" id="manualRating" min="0" max="5" step="0.1" placeholder="e.g., 4.2" />
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="importPrice">Deal Price (INR ₹) *</label>
-            <input type="number" id="importPrice" required min="1" step="1" placeholder="18990" />
+            <label for="manualPrice">Price in INR (optional)</label>
+            <input type="number" id="manualPrice" min="1" step="1" placeholder="Leave blank if live" />
           </div>
           <div class="form-group">
-            <label for="importOriginalPrice">Original MRP (INR ₹)</label>
-            <input type="number" id="importOriginalPrice" min="1" step="1" placeholder="24900" />
+            <label for="manualOriginalPrice">M.R.P. in INR (optional)</label>
+            <input type="number" id="manualOriginalPrice" min="1" step="1" placeholder="Leave blank if unknown" />
           </div>
         </div>
 
         <div class="form-group">
-          <label for="importHighlights">Key Specs (comma-separated) *</label>
-          <input type="text" id="importHighlights" required placeholder="H2 Chip, Active Noise Cancellation, USB-C MagSafe" />
+          <label for="manualImageUrl">Amazon Product Image URL (optional)</label>
+          <input type="url" id="manualImageUrl" placeholder="https://m.media-amazon.com/images/I/..." />
         </div>
 
         <div class="form-group">
-          <label for="importImageUrl">Product Image URL (optional)</label>
-          <input type="url" id="importImageUrl" placeholder="https://m.media-amazon.com/images/I/..." />
+          <label for="manualHighlights">Key Specs (comma-separated, optional)</label>
+          <input type="text" id="manualHighlights" placeholder="Dimensity 6300, 6000mAh Battery" />
         </div>
 
         <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" data-close-modal="importModal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Add to Storefront</button>
+          <button type="button" class="btn btn-secondary" data-close-modal="manualModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Product</button>
         </div>
       </form>
     </div>
@@ -334,44 +371,22 @@
   <dialog id="settingsModal" class="modal" aria-labelledby="settingsModalTitle">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="settingsModalTitle">Amazon Associate Settings</h3>
+        <h3 id="settingsModalTitle">Amazon.in Associate Settings</h3>
         <button type="button" class="btn-icon modal-close" data-close-modal="settingsModal" aria-label="Close modal">✕</button>
       </div>
       <form id="settingsForm" class="modal-body form-stack">
         <div class="form-group">
-          <label for="associateTagInput">Your Amazon Associate Tracking ID (<code>tag</code>) *</label>
-          <input type="text" id="associateTagInput" required placeholder="e.g., shann-20 or shann-21" />
-          <small class="field-hint">Appended to every outbound Amazon link as <code>?tag=YOUR-ID</code>.</small>
+          <label for="associateTagInput">Amazon.in Associate Tracking ID (<code>tag</code>) *</label>
+          <input type="text" id="associateTagInput" required placeholder="tharun36901-21" />
+          <small class="field-hint">Appended to every outbound Amazon.in link as <code>?tag=YOUR-ID</code>.</small>
         </div>
-
-        <div class="form-group">
-          <label for="settingsMarketplace">Default Amazon Marketplace</label>
-          <select id="settingsMarketplace">
-            <option value="amazon.com">Amazon US (amazon.com)</option>
-            <option value="amazon.in">Amazon India (amazon.in)</option>
-            <option value="amazon.co.uk">Amazon UK (amazon.co.uk)</option>
-            <option value="amazon.de">Amazon Germany (amazon.de)</option>
-            <option value="amazon.ca">Amazon Canada (amazon.ca)</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="linkModeSelect">Affiliate Link Strategy</label>
-          <select id="linkModeSelect">
-            <option value="asin">Direct ASIN Link (/dp/ASIN?tag=...)</option>
-            <option value="search">Smart Brand Search (/s?k=...&amp;tag=...) — best across regions</option>
-          </select>
-          <small class="field-hint">Use Direct ASIN for exact US listings, or Smart Search when sharing across international Amazon stores.</small>
-        </div>
-
         <div class="link-preview-box">
           <span class="preview-label">Sample Generated Affiliate Link:</span>
-          <code id="sampleLinkPreview">https://www.amazon.in/s?k=Sony+WH-1000XM5&amp;tag=tharun36901-21</code>
+          <code id="sampleLinkPreview">https://www.amazon.in/dp/B0H1JG89ZB?tag=tharun36901-21</code>
         </div>
-
         <div class="modal-actions">
           <button type="button" class="btn btn-secondary" data-close-modal="settingsModal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Settings</button>
+          <button type="submit" class="btn btn-primary">Save Tag</button>
         </div>
       </form>
     </div>
@@ -379,7 +394,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="products.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

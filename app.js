@@ -1,9 +1,7 @@
 (() => {
   const STORAGE_KEYS = {
     TAG: "shanntech_associate_tag",
-    MARKETPLACE: "shanntech_marketplace",
-    LINK_MODE: "shanntech_link_mode",
-    IMPORTED: "shanntech_imported_products",
+    LOCAL_MANUAL: "shanntech_local_manual_products",
     SAVED: "shanntech_saved_ids",
     COMPARE: "shanntech_compare_ids",
     THEME: "shanntech_theme"
@@ -11,9 +9,11 @@
 
   const state = {
     tag: localStorage.getItem(STORAGE_KEYS.TAG) || "tharun36901-21",
-    marketplace: localStorage.getItem(STORAGE_KEYS.MARKETPLACE) || "amazon.in",
-    linkMode: localStorage.getItem(STORAGE_KEYS.LINK_MODE) || "asin",
-    importedProducts: loadJson(STORAGE_KEYS.IMPORTED, []),
+    products: [],
+    loading: true,
+    backendOnline: false,
+    apiConfigured: false,
+    apiError: null,
     savedIds: new Set(loadJson(STORAGE_KEYS.SAVED, [])),
     compareIds: loadJson(STORAGE_KEYS.COMPARE, []),
     theme: localStorage.getItem(STORAGE_KEYS.THEME) || "auto",
@@ -21,7 +21,8 @@
     brand: "all",
     priceRange: "all",
     sort: "featured",
-    search: ""
+    search: "",
+    apiOp: "search"
   };
 
   const $ = (sel) => document.querySelector(sel);
@@ -45,23 +46,26 @@
       .replace(/'/g, "&#39;");
   }
 
-  function getAllProducts() {
-    return [...state.importedProducts, ...(window.DEFAULT_PRODUCTS || [])];
+  function extractAsin(input) {
+    const trimmed = String(input || "").trim();
+    const match =
+      trimmed.match(/(?:\/dp\/|\/gp\/product\/|\/ASIN\/)([A-Z0-9]{10})/i) ||
+      trimmed.match(/\b([A-Z0-9]{10})\b/i);
+    return match ? match[1].toUpperCase() : "";
   }
 
   function buildAffiliateUrl(product) {
     const tag = encodeURIComponent(state.tag.trim() || "tharun36901-21");
-    const host = `https://www.${state.marketplace}`;
-    if (state.linkMode === "asin" && product.asin && /^[A-Z0-9]{10}$/i.test(product.asin)) {
-      return `${host}/dp/${product.asin.toUpperCase()}?tag=${tag}`;
+    if (product.affiliateUrl) {
+      try {
+        const u = new URL(product.affiliateUrl);
+        u.searchParams.set("tag", state.tag.trim() || "tharun36901-21");
+        return u.toString();
+      } catch {
+        // fall through
+      }
     }
-    const q = encodeURIComponent(product.searchQuery || product.title);
-    return `${host}/s?k=${q}&tag=${tag}`;
-  }
-
-  function getDiscountPct(product) {
-    if (!product.originalPrice || product.originalPrice <= product.price) return 0;
-    return Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+    return `https://www.amazon.in/dp/${encodeURIComponent(product.asin)}?tag=${tag}`;
   }
 
   function formatPrice(amount) {
@@ -79,7 +83,7 @@
     clearTimeout(showToast._timer);
     showToast._timer = setTimeout(() => {
       toast.hidden = true;
-    }, 2800);
+    }, 3000);
   }
 
   // === Theme ===
@@ -98,17 +102,78 @@
     showToast(`Theme: ${next}`);
   }
 
+  // === Backend Sync ===
+  async function loadProducts() {
+    state.loading = true;
+    state.apiError = null;
+    renderCatalog();
+
+    try {
+      const res = await fetch("/api/products");
+      if (!res.ok) throw new Error(`Backend responded with HTTP ${res.status}`);
+      const data = await res.json();
+      state.backendOnline = true;
+      state.apiConfigured = Boolean(data.apiConfigured);
+      if (data.partnerTag && !localStorage.getItem(STORAGE_KEYS.TAG)) {
+        state.tag = data.partnerTag;
+      }
+      state.products = Array.isArray(data.products) ? data.products : [];
+      if (data.refreshError) {
+        state.apiError = `Auto-refresh warning: ${data.refreshError}`;
+      }
+    } catch {
+      state.backendOnline = false;
+      state.apiConfigured = false;
+      state.products = loadJson(STORAGE_KEYS.LOCAL_MANUAL, []);
+      state.apiError =
+        "Backend server is not connected. Start `node server.js` for Amazon Creators API & server persistence; local manual products are still available.";
+    } finally {
+      state.loading = false;
+      renderStatusBanner();
+      renderBrandPills();
+      renderSpotlight();
+      renderCatalog();
+      updateBadgesAndTray();
+    }
+  }
+
+  function renderStatusBanner() {
+    const banner = $("#apiStatusBanner");
+    if (state.apiError) {
+      banner.className = "api-banner api-banner-warn";
+      banner.innerHTML = `<strong>Notice:</strong> ${escapeHtml(state.apiError)}`;
+      banner.hidden = false;
+      return;
+    }
+
+    if (state.backendOnline && !state.apiConfigured) {
+      banner.className = "api-banner api-banner-warn";
+      banner.innerHTML = `<strong>Amazon Creators API Not Configured:</strong> Set <code>AMAZON_CREATOR_CLIENT_ID</code> and <code>AMAZON_CREATOR_CLIENT_SECRET</code> in your backend <code>.env</code> to fetch live Amazon.in products. Until approved, use <strong>+ Add Product</strong> to add verified ASINs manually.`;
+      banner.hidden = false;
+      return;
+    }
+
+    if (state.backendOnline && state.apiConfigured) {
+      banner.className = "api-banner api-banner-ok";
+      banner.innerHTML = `<strong>Amazon Creators API Connected:</strong> Live Amazon.in catalog queries enabled with tag <code>${escapeHtml(state.tag)}</code>.`;
+      banner.hidden = false;
+      return;
+    }
+
+    banner.hidden = true;
+  }
+
   // === Filtering & Sorting ===
   function getFilteredProducts() {
     const q = state.search.trim().toLowerCase();
-    let list = getAllProducts().filter((p) => {
+    const list = state.products.filter((p) => {
       if (state.category !== "all" && p.category !== state.category) return false;
-      if (state.brand !== "all" && p.brand.toLowerCase() !== state.brand.toLowerCase()) return false;
-      if (state.priceRange === "under25k" && p.price >= 25000) return false;
-      if (state.priceRange === "25kto70k" && (p.price < 25000 || p.price > 70000)) return false;
-      if (state.priceRange === "over70k" && p.price <= 70000) return false;
+      if (state.brand !== "all" && (p.brand || "").toLowerCase() !== state.brand.toLowerCase()) return false;
+      if (state.priceRange === "under20k" && (p.price == null || p.price >= 20000)) return false;
+      if (state.priceRange === "20kto50k" && (p.price == null || p.price < 20000 || p.price > 50000)) return false;
+      if (state.priceRange === "over50k" && (p.price == null || p.price <= 50000)) return false;
       if (q) {
-        const hay = `${p.title} ${p.brand} ${p.asin} ${p.category} ${(p.highlights || []).join(" ")}`.toLowerCase();
+        const hay = `${p.title} ${p.brand || ""} ${p.asin} ${p.category} ${(p.highlights || []).join(" ")}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -116,16 +181,16 @@
 
     switch (state.sort) {
       case "price-asc":
-        list.sort((a, b) => a.price - b.price);
+        list.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
         break;
       case "price-desc":
-        list.sort((a, b) => b.price - a.price);
+        list.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
         break;
       case "rating":
-        list.sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.reviews || 0) - (a.reviews || 0));
+        list.sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1));
         break;
       case "discount":
-        list.sort((a, b) => getDiscountPct(b) - getDiscountPct(a));
+        list.sort((a, b) => (b.discountPercent ?? -1) - (a.discountPercent ?? -1));
         break;
       default:
         break;
@@ -133,11 +198,41 @@
     return list;
   }
 
+  // === Image Helper (Real Amazon Image or Honest Fallback) ===
+  function renderProductImage(product) {
+    if (!product.imageUrl) {
+      return `<div class="img-fallback"><span>📷</span><small>No Amazon image available</small></div>`;
+    }
+    return `<img src="${escapeHtml(product.imageUrl)}" alt="${escapeHtml(product.title)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'img-fallback',innerHTML:'<span>📷</span><small>Image unavailable</small>'}))" />`;
+  }
+
+  function renderPricingBlock(product) {
+    if (product.price == null) {
+      return `<div class="card-pricing"><span class="price-pending">Check live price on Amazon.in</span></div>`;
+    }
+    return `
+      <div class="card-pricing">
+        <span class="price-now">${formatPrice(product.price)}</span>
+        ${product.originalPrice != null && product.originalPrice > product.price ? `<span class="price-was">${formatPrice(product.originalPrice)}</span>` : ""}
+      </div>`;
+  }
+
+  function renderRatingBlock(product) {
+    if (product.rating == null) return "";
+    const stars = "★".repeat(Math.round(product.rating)) + "☆".repeat(5 - Math.round(product.rating));
+    return `
+      <div class="card-rating">
+        <span class="stars" aria-label="${product.rating} out of 5 stars">${stars}</span>
+        <span>${product.rating.toFixed(1)}</span>
+        ${product.reviews != null ? `<span class="rating-count">(${product.reviews.toLocaleString("en-IN")})</span>` : ""}
+      </div>`;
+  }
+
   // === Renderers ===
   function renderBrandPills() {
-    const brands = ["all", ...new Set(getAllProducts().map((p) => p.brand))];
-    const container = $("#brandPills");
-    container.innerHTML = brands
+    const uniqueBrands = [...new Set(state.products.map((p) => p.brand).filter(Boolean))];
+    const brands = ["all", ...uniqueBrands];
+    $("#brandPills").innerHTML = brands
       .map((brand) => {
         const active = state.brand.toLowerCase() === brand.toLowerCase() ? "active" : "";
         const label = brand === "all" ? "All Brands" : escapeHtml(brand);
@@ -147,109 +242,124 @@
   }
 
   function renderSpotlight() {
-    const products = getAllProducts();
-    const featured = products.find((p) => p.id === "iqoo-z11-lite-4-64-solar") || products[0];
-    if (!featured) return;
-    const discount = getDiscountPct(featured);
-    const url = buildAffiliateUrl(featured);
+    $("#statTotalCount").textContent = String(state.products.length);
+    const featured = state.products[0];
+    if (!featured) {
+      $("#spotlightCard").innerHTML = `
+        <div class="spotlight-top">
+          <span class="badge">Amazon Creators API Ready</span>
+        </div>
+        <div class="spotlight-visual">
+          <div class="img-fallback">
+            <span>⚡</span>
+            <small>Query the Creators API or add a verified ASIN manually to showcase products here.</small>
+          </div>
+        </div>
+        <p class="card-specs">Zero placeholder or fabricated products are displayed. Every item uses its real Amazon ASIN and affiliate tag <code>${escapeHtml(state.tag)}</code>.</p>
+      `;
+      return;
+    }
 
+    const url = buildAffiliateUrl(featured);
     $("#spotlightCard").innerHTML = `
       <div class="spotlight-top">
-        <span class="badge">🔥 Featured Deal</span>
-        ${discount > 0 ? `<span class="badge badge-deal">Save ${discount}%</span>` : ""}
+        <span class="badge">${featured.source === "creators-api" ? "Live Amazon.in" : "Verified ASIN"}</span>
+        ${featured.discountPercent ? `<span class="badge badge-deal">-${featured.discountPercent}%</span>` : ""}
       </div>
-      <div class="spotlight-visual" data-open-product="${escapeHtml(featured.id)}" role="button" tabindex="0" aria-label="View specs for ${escapeHtml(featured.title)}">
-        ${window.renderDeviceArtwork(featured)}
+      <div class="spotlight-visual" data-open-product="${escapeHtml(featured.asin)}" role="button" tabindex="0">
+        ${renderProductImage(featured)}
       </div>
       <div>
         <div class="card-meta">
-          <span>${escapeHtml(featured.brand)} • ${escapeHtml(featured.category.toUpperCase())}</span>
+          <span>${escapeHtml(featured.brand || featured.category.toUpperCase())}</span>
           <span>ASIN: ${escapeHtml(featured.asin)}</span>
         </div>
         <h3 class="card-title" style="margin-top:0.25rem">${escapeHtml(featured.title)}</h3>
-        <p class="card-specs">${escapeHtml((featured.highlights || []).slice(0, 2).join(" • "))}</p>
       </div>
-      <div class="card-pricing">
-        <span class="price-now">${formatPrice(featured.price)}</span>
-        ${featured.originalPrice > featured.price ? `<span class="price-was">${formatPrice(featured.originalPrice)}</span>` : ""}
-      </div>
+      ${renderPricingBlock(featured)}
       <div class="card-actions">
-        <a href="${escapeHtml(url)}" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-amazon">
-          Buy on Amazon ↗
-        </a>
-        <button type="button" class="btn btn-secondary" data-open-product="${escapeHtml(featured.id)}">Specs</button>
+        <a href="${escapeHtml(url)}" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-amazon">Buy on Amazon ↗</a>
+        <button type="button" class="btn btn-secondary" data-open-product="${escapeHtml(featured.asin)}">Details</button>
       </div>
     `;
   }
 
   function renderCatalog() {
-    const filtered = getFilteredProducts();
     const grid = $("#productGrid");
     const empty = $("#emptyState");
 
-    $("#resultsSummary").textContent = `Showing ${filtered.length} of ${getAllProducts().length} curated products`;
+    if (state.loading) {
+      $("#resultsSummary").textContent = "Loading Amazon.in catalog...";
+      empty.hidden = true;
+      grid.innerHTML = Array.from({ length: 4 })
+        .map(
+          () => `
+        <div class="product-card skeleton-card" aria-hidden="true">
+          <div class="skeleton-box" style="height:175px"></div>
+          <div class="skeleton-box" style="height:18px;width:75%"></div>
+          <div class="skeleton-box" style="height:14px;width:50%"></div>
+          <div class="skeleton-box" style="height:36px"></div>
+        </div>`
+        )
+        .join("");
+      return;
+    }
+
+    const filtered = getFilteredProducts();
+    $("#resultsSummary").textContent = `Showing ${filtered.length} of ${state.products.length} verified products`;
 
     if (filtered.length === 0) {
       grid.innerHTML = "";
       empty.hidden = false;
+      $("#resetFiltersBtn").hidden = state.products.length === 0;
       return;
     }
 
     empty.hidden = true;
     grid.innerHTML = filtered
       .map((p) => {
-        const discount = getDiscountPct(p);
-        const isSaved = state.savedIds.has(p.id);
-        const isCompare = state.compareIds.includes(p.id);
+        const isSaved = state.savedIds.has(p.asin);
+        const isCompare = state.compareIds.includes(p.asin);
         const affUrl = buildAffiliateUrl(p);
-        const stars = "★".repeat(Math.round(p.rating || 4.5)) + "☆".repeat(5 - Math.round(p.rating || 4.5));
 
         return `
-          <article class="product-card" data-product-id="${escapeHtml(p.id)}">
+          <article class="product-card" data-asin="${escapeHtml(p.asin)}">
             <div class="card-top">
               <div style="display:flex;gap:0.35rem;flex-wrap:wrap">
-                ${p.badge ? `<span class="badge">${escapeHtml(p.badge)}</span>` : ""}
-                ${discount > 0 ? `<span class="badge badge-deal">-${discount}%</span>` : ""}
+                <span class="badge">${p.source === "creators-api" ? "Amazon API" : "Manual ASIN"}</span>
+                ${p.discountPercent ? `<span class="badge badge-deal">-${p.discountPercent}%</span>` : ""}
               </div>
               <div class="card-icon-actions">
-                <button type="button" class="mini-btn ${isCompare ? "active" : ""}" data-toggle-compare="${escapeHtml(p.id)}" aria-pressed="${isCompare}" title="Compare specs">
+                <button type="button" class="mini-btn ${isCompare ? "active" : ""}" data-toggle-compare="${escapeHtml(p.asin)}">
                   ⇄ ${isCompare ? "Added" : "Compare"}
                 </button>
-                <button type="button" class="mini-btn ${isSaved ? "saved-active" : ""}" data-toggle-save="${escapeHtml(p.id)}" aria-pressed="${isSaved}" aria-label="Save ${escapeHtml(p.title)}">
+                <button type="button" class="mini-btn ${isSaved ? "saved-active" : ""}" data-toggle-save="${escapeHtml(p.asin)}" aria-label="Save ${escapeHtml(p.title)}">
                   ${isSaved ? "♥" : "♡"}
                 </button>
               </div>
             </div>
 
-            <div class="card-visual" data-open-product="${escapeHtml(p.id)}" role="button" tabindex="0" aria-label="Inspect ${escapeHtml(p.title)}">
-              ${window.renderDeviceArtwork(p)}
+            <div class="card-visual" data-open-product="${escapeHtml(p.asin)}" role="button" tabindex="0">
+              ${renderProductImage(p)}
             </div>
 
             <div class="card-meta">
-              <span>${escapeHtml(p.brand)}</span>
-              <span>ASIN: ${escapeHtml(p.asin || "N/A")}</span>
+              <span>${escapeHtml(p.brand || p.category)}</span>
+              <span>ASIN: ${escapeHtml(p.asin)}</span>
             </div>
 
             <h3 class="card-title">${escapeHtml(p.title)}</h3>
-            <p class="card-specs">${escapeHtml((p.highlights || []).join(" • "))}</p>
+            ${p.highlights?.length ? `<p class="card-specs">${escapeHtml(p.highlights.join(" • "))}</p>` : ""}
 
-            <div class="card-rating">
-              <span class="stars" aria-label="${p.rating || 4.5} out of 5 stars">${stars}</span>
-              <span>${(p.rating || 4.5).toFixed(1)}</span>
-              <span class="rating-count">(${(p.reviews || 120).toLocaleString()})</span>
-            </div>
-
-            <div class="card-pricing">
-              <span class="price-now">${formatPrice(p.price)}</span>
-              ${p.originalPrice > p.price ? `<span class="price-was">${formatPrice(p.originalPrice)}</span>` : ""}
-            </div>
+            ${renderRatingBlock(p)}
+            ${renderPricingBlock(p)}
 
             <div class="card-actions">
               <a href="${escapeHtml(affUrl)}" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-amazon">
                 Buy on Amazon ↗
               </a>
-              <button type="button" class="btn btn-secondary" data-open-product="${escapeHtml(p.id)}">
-                Specs
+              <button type="button" class="btn btn-secondary" data-open-product="${escapeHtml(p.asin)}">
+                Details
               </button>
             </div>
           </article>
@@ -262,25 +372,22 @@
     $("#savedCount").textContent = String(state.savedIds.size);
     $("#compareCount").textContent = String(state.compareIds.length);
     $("#activeTagBadge").innerHTML = `Tag: <code>${escapeHtml(state.tag)}</code>`;
-    $("#marketplaceSelect").value = state.marketplace;
 
     const tray = $("#compareTray");
-    const itemsEl = $("#compareTrayItems");
     if (state.compareIds.length === 0) {
       tray.hidden = true;
       return;
     }
 
     tray.hidden = false;
-    const products = getAllProducts();
-    itemsEl.innerHTML = state.compareIds
-      .map((id) => {
-        const p = products.find((item) => item.id === id);
+    $("#compareTrayItems").innerHTML = state.compareIds
+      .map((asin) => {
+        const p = state.products.find((item) => item.asin === asin);
         if (!p) return "";
         return `
           <span class="tray-chip">
             ${escapeHtml(p.title.slice(0, 26))}${p.title.length > 26 ? "…" : ""}
-            <button type="button" data-toggle-compare="${escapeHtml(p.id)}" aria-label="Remove ${escapeHtml(p.title)} from compare">✕</button>
+            <button type="button" data-toggle-compare="${escapeHtml(p.asin)}" aria-label="Remove">✕</button>
           </span>
         `;
       })
@@ -288,43 +395,33 @@
   }
 
   // === Modals ===
-  function openProductModal(id) {
-    const product = getAllProducts().find((p) => p.id === id);
+  function openProductModal(asin) {
+    const product = state.products.find((p) => p.asin === asin);
     if (!product) return;
 
     const affUrl = buildAffiliateUrl(product);
-    const discount = getDiscountPct(product);
-    const specsEntries = Object.entries(product.specs || {});
-
     $("#modalTitle").textContent = product.title;
     $("#productModalBody").innerHTML = `
       <div class="detail-grid">
-        <div class="detail-visual">${window.renderDeviceArtwork(product)}</div>
+        <div class="detail-visual">${renderProductImage(product)}</div>
         <div>
           <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.5rem">
-            <span class="badge">${escapeHtml(product.brand)}</span>
+            ${product.brand ? `<span class="badge">${escapeHtml(product.brand)}</span>` : ""}
             <span class="badge">ASIN: ${escapeHtml(product.asin)}</span>
-            ${discount > 0 ? `<span class="badge badge-deal">Save ${discount}%</span>` : ""}
+            ${product.discountPercent ? `<span class="badge badge-deal">Save ${product.discountPercent}%</span>` : ""}
           </div>
-          <div class="card-pricing" style="margin-bottom:0.75rem">
-            <span class="price-now" style="font-size:1.6rem">${formatPrice(product.price)}</span>
-            ${product.originalPrice > product.price ? `<span class="price-was">${formatPrice(product.originalPrice)}</span>` : ""}
-          </div>
-          <ul class="spec-list">
-            ${(product.highlights || []).map((h) => `<li>✓ ${escapeHtml(h)}</li>`).join("")}
-            ${specsEntries.map(([k, v]) => `<li><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</li>`).join("")}
-          </ul>
-          <div class="link-preview-box" style="margin-bottom:1rem">
-            <span class="preview-label">Amazon Associate Link:</span>
+          ${renderRatingBlock(product)}
+          ${renderPricingBlock(product)}
+          ${product.highlights?.length ? `<ul class="spec-list">${product.highlights.map((h) => `<li>✓ ${escapeHtml(h)}</li>`).join("")}</ul>` : ""}
+          <div class="link-preview-box" style="margin:1rem 0">
+            <span class="preview-label">Amazon.in Affiliate Link:</span>
             <code>${escapeHtml(affUrl)}</code>
           </div>
           <div style="display:flex;gap:0.6rem;flex-wrap:wrap">
             <a href="${escapeHtml(affUrl)}" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-amazon" style="flex:1">
-              Check Live Price on Amazon ↗
+              Buy on Amazon ↗
             </a>
-            <button type="button" class="btn btn-secondary" data-copy-link="${escapeHtml(affUrl)}">
-              Copy Link
-            </button>
+            ${product.source === "manual" ? `<button type="button" class="btn btn-secondary" data-delete-manual="${escapeHtml(product.asin)}">Remove</button>` : ""}
           </div>
         </div>
       </div>
@@ -333,52 +430,41 @@
   }
 
   function openCompareModal() {
-    const products = getAllProducts().filter((p) => state.compareIds.includes(p.id));
+    const products = state.products.filter((p) => state.compareIds.includes(p.asin));
     if (products.length < 2) {
       showToast("Select at least 2 products to compare.");
       return;
     }
-
-    const specKeys = Array.from(new Set(products.flatMap((p) => Object.keys(p.specs || {}))));
 
     $("#compareModalBody").innerHTML = `
       <div class="compare-table-wrap">
         <table class="compare-table">
           <thead>
             <tr>
-              <th>Feature</th>
+              <th>Attribute</th>
               ${products.map((p) => `<th>${escapeHtml(p.title)}</th>`).join("")}
             </tr>
           </thead>
           <tbody>
             <tr>
+              <th>ASIN</th>
+              ${products.map((p) => `<td><code>${escapeHtml(p.asin)}</code></td>`).join("")}
+            </tr>
+            <tr>
               <th>Brand</th>
-              ${products.map((p) => `<td>${escapeHtml(p.brand)}</td>`).join("")}
+              ${products.map((p) => `<td>${escapeHtml(p.brand || "—")}</td>`).join("")}
             </tr>
             <tr>
               <th>Price</th>
-              ${products.map((p) => `<td><strong>${formatPrice(p.price)}</strong></td>`).join("")}
+              ${products.map((p) => `<td>${p.price != null ? `<strong>${formatPrice(p.price)}</strong>` : "Check on Amazon.in"}</td>`).join("")}
             </tr>
             <tr>
               <th>Rating</th>
-              ${products.map((p) => `<td>★ ${(p.rating || 4.5).toFixed(1)} (${(p.reviews || 0).toLocaleString()})</td>`).join("")}
+              ${products.map((p) => `<td>${p.rating != null ? `★ ${p.rating.toFixed(1)}` : "—"}</td>`).join("")}
             </tr>
-            ${specKeys
-              .map(
-                (key) => `
-              <tr>
-                <th>${escapeHtml(key)}</th>
-                ${products.map((p) => `<td>${escapeHtml((p.specs && p.specs[key]) || "—")}</td>`).join("")}
-              </tr>`
-              )
-              .join("")}
             <tr>
-              <th>Amazon Deal</th>
-              ${products
-                .map(
-                  (p) => `<td><a href="${escapeHtml(buildAffiliateUrl(p))}" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-amazon btn-sm">Buy on Amazon ↗</a></td>`
-                )
-                .join("")}
+              <th>Buy</th>
+              ${products.map((p) => `<td><a href="${escapeHtml(buildAffiliateUrl(p))}" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-amazon btn-sm">Buy on Amazon ↗</a></td>`).join("")}
             </tr>
           </tbody>
         </table>
@@ -388,69 +474,61 @@
   }
 
   function openSavedModal() {
-    const saved = getAllProducts().filter((p) => state.savedIds.has(p.id));
-    if (saved.length === 0) {
-      $("#savedModalBody").innerHTML = `<p class="form-help">No saved items yet. Click the ♡ button on any product card to save it here.</p>`;
-    } else {
-      $("#savedModalBody").innerHTML = `
-        <div class="form-stack">
-          ${saved
+    const saved = state.products.filter((p) => state.savedIds.has(p.asin));
+    $("#savedModalBody").innerHTML =
+      saved.length === 0
+        ? `<p class="form-help">No saved items yet. Click ♡ on any product card to save it.</p>`
+        : `<div class="form-stack">${saved
             .map(
               (p) => `
             <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0.75rem;border:1px solid var(--border);border-radius:10px">
               <div>
                 <strong>${escapeHtml(p.title)}</strong>
-                <div class="field-hint">${escapeHtml(p.brand)} • ${formatPrice(p.price)}</div>
+                <div class="field-hint">ASIN: ${escapeHtml(p.asin)} • ${p.price != null ? formatPrice(p.price) : "Check on Amazon.in"}</div>
               </div>
               <div style="display:flex;gap:0.5rem">
                 <a href="${escapeHtml(buildAffiliateUrl(p))}" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-amazon btn-sm">Buy ↗</a>
-                <button type="button" class="btn btn-secondary btn-sm" data-toggle-save="${escapeHtml(p.id)}">Remove</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-toggle-save="${escapeHtml(p.asin)}">Remove</button>
               </div>
-            </div>
-          `
+            </div>`
             )
-            .join("")}
-        </div>
-      `;
-    }
+            .join("")}</div>`;
     $("#savedModal").showModal();
   }
 
-  function openSettingsModal() {
-    $("#associateTagInput").value = state.tag;
-    $("#settingsMarketplace").value = state.marketplace;
-    $("#linkModeSelect").value = state.linkMode;
-    updateSampleLinkPreview();
-    $("#settingsModal").showModal();
+  function openApiModal() {
+    const statusEl = $("#apiModalStatus");
+    if (!state.backendOnline) {
+      statusEl.className = "api-banner api-banner-warn";
+      statusEl.innerHTML = "Backend server is offline. Run <code>node server.js</code> with your Creators API credentials in <code>.env</code>.";
+      statusEl.hidden = false;
+    } else if (!state.apiConfigured) {
+      statusEl.className = "api-banner api-banner-warn";
+      statusEl.innerHTML = "Set <code>AMAZON_CREATOR_CLIENT_ID</code> and <code>AMAZON_CREATOR_CLIENT_SECRET</code> in <code>.env</code> and restart <code>node server.js</code>.";
+      statusEl.hidden = false;
+    } else {
+      statusEl.hidden = true;
+    }
+    $("#apiModal").showModal();
   }
 
-  function updateSampleLinkPreview() {
-    const tag = encodeURIComponent($("#associateTagInput").value.trim() || "tharun36901-21");
-    const host = `https://www.${$("#settingsMarketplace").value}`;
-    const mode = $("#linkModeSelect").value;
-    $("#sampleLinkPreview").textContent =
-      mode === "asin"
-        ? `${host}/dp/B09XS7JWHH?tag=${tag}`
-        : `${host}/s?k=Sony+WH-1000XM5&tag=${tag}`;
+  function updateApiOpTab(op) {
+    state.apiOp = op;
+    $$("#apiOpTabs .tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.apiOp === op));
+    const labels = {
+      search: ["Search Keywords *", "e.g., iQOO 5G mobile or Sony headphones", "Calls Amazon Creators API SearchItems."],
+      items: ["ASIN(s) (comma-separated, up to 10) *", "e.g., B0H1JG89ZB, B09XS7JWHH", "Calls Amazon Creators API GetItems."],
+      variations: ["Parent ASIN *", "e.g., B0H1JG89ZB", "Calls Amazon Creators API GetVariations."]
+    };
+    const [lbl, ph, hint] = labels[op];
+    $("#apiInputLabel").textContent = lbl;
+    $("#apiInputValue").placeholder = ph;
+    $("#apiInputHint").innerHTML = hint;
   }
 
-  function extractAsin(input) {
-    const trimmed = input.trim();
-    const match = trimmed.match(/(?:\/dp\/|\/gp\/product\/|\/ASIN\/)([A-Z0-9]{10})/i) || trimmed.match(/\b([A-Z0-9]{10})\b/i);
-    return match ? match[1].toUpperCase() : "";
-  }
-
-  // === Event Wiring ===
+  // === Events ===
   function bindEvents() {
     $("#themeToggleBtn").addEventListener("click", cycleTheme);
-
-    $("#marketplaceSelect").addEventListener("change", (e) => {
-      state.marketplace = e.target.value;
-      localStorage.setItem(STORAGE_KEYS.MARKETPLACE, state.marketplace);
-      renderSpotlight();
-      renderCatalog();
-      showToast(`Marketplace switched to ${state.marketplace}`);
-    });
 
     $("#searchInput").addEventListener("input", (e) => {
       state.search = e.target.value;
@@ -512,39 +590,23 @@
       $("#clearSearchBtn").hidden = true;
       $("#priceFilter").value = "all";
       $("#sortSelect").value = "featured";
-      $$("#categoryTabs .tab-btn").forEach((b) => {
-        const active = b.dataset.category === "all";
-        b.classList.toggle("active", active);
-        b.setAttribute("aria-selected", String(active));
-      });
+      $$("#categoryTabs .tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.category === "all"));
       renderBrandPills();
       renderCatalog();
     });
 
-    // Quick category links in Hero & Footer
-    document.addEventListener("click", (e) => {
+    document.addEventListener("click", async (e) => {
       const quick = e.target.closest("[data-quick-cat]");
-      if (quick) {
-        const cat = quick.dataset.quickCat;
-        const tab = $(`#categoryTabs [data-category="${cat}"]`);
-        if (tab) tab.click();
-      }
+      if (quick) $(`#categoryTabs [data-category="${quick.dataset.quickCat}"]`)?.click();
 
       const openProd = e.target.closest("[data-open-product]");
-      if (openProd) {
-        openProductModal(openProd.dataset.openProduct);
-      }
+      if (openProd) openProductModal(openProd.dataset.openProduct);
 
       const saveBtn = e.target.closest("[data-toggle-save]");
       if (saveBtn) {
-        const id = saveBtn.dataset.toggleSave;
-        if (state.savedIds.has(id)) {
-          state.savedIds.delete(id);
-          showToast("Removed from Saved");
-        } else {
-          state.savedIds.add(id);
-          showToast("Saved to Wishlist");
-        }
+        const asin = saveBtn.dataset.toggleSave;
+        if (state.savedIds.has(asin)) state.savedIds.delete(asin);
+        else state.savedIds.add(asin);
         localStorage.setItem(STORAGE_KEYS.SAVED, JSON.stringify([...state.savedIds]));
         updateBadgesAndTray();
         renderCatalog();
@@ -553,35 +615,36 @@
 
       const compBtn = e.target.closest("[data-toggle-compare]");
       if (compBtn) {
-        const id = compBtn.dataset.toggleCompare;
-        if (state.compareIds.includes(id)) {
-          state.compareIds = state.compareIds.filter((item) => item !== id);
+        const asin = compBtn.dataset.toggleCompare;
+        if (state.compareIds.includes(asin)) {
+          state.compareIds = state.compareIds.filter((i) => i !== asin);
         } else {
-          if (state.compareIds.length >= 3) {
-            showToast("Compare up to 3 products at a time.");
-            return;
-          }
-          state.compareIds.push(id);
+          if (state.compareIds.length >= 3) return showToast("Compare up to 3 products.");
+          state.compareIds.push(asin);
         }
         localStorage.setItem(STORAGE_KEYS.COMPARE, JSON.stringify(state.compareIds));
         updateBadgesAndTray();
         renderCatalog();
       }
 
-      const copyBtn = e.target.closest("[data-copy-link]");
-      if (copyBtn) {
-        navigator.clipboard?.writeText(copyBtn.dataset.copyLink).then(() => {
-          showToast("Affiliate link copied!");
-        });
+      const delBtn = e.target.closest("[data-delete-manual]");
+      if (delBtn) {
+        const asin = delBtn.dataset.deleteManual;
+        if (state.backendOnline) {
+          await fetch(`/api/manual-products/${encodeURIComponent(asin)}`, { method: "DELETE" });
+        } else {
+          const list = loadJson(STORAGE_KEYS.LOCAL_MANUAL, []).filter((p) => p.asin !== asin);
+          localStorage.setItem(STORAGE_KEYS.LOCAL_MANUAL, JSON.stringify(list));
+        }
+        $("#productModal").close();
+        showToast(`Removed ${asin}`);
+        await loadProducts();
       }
 
       const closeModalBtn = e.target.closest("[data-close-modal]");
-      if (closeModalBtn) {
-        document.getElementById(closeModalBtn.dataset.closeModal)?.close();
-      }
+      if (closeModalBtn) document.getElementById(closeModalBtn.dataset.closeModal)?.close();
     });
 
-    // Light dismiss for all <dialog> elements
     $$("dialog.modal").forEach((dlg) => {
       dlg.addEventListener("click", (e) => {
         if (e.target === dlg) dlg.close();
@@ -598,123 +661,146 @@
     });
 
     $("#openSavedBtn").addEventListener("click", openSavedModal);
-    $("#openAffiliateSettingsBtn").addEventListener("click", openSettingsModal);
-    $("#footerSettingsBtn").addEventListener("click", openSettingsModal);
+    $("#openApiModalBtn").addEventListener("click", openApiModal);
+    $("#heroApiBtn").addEventListener("click", openApiModal);
+    $("#footerApiBtn").addEventListener("click", openApiModal);
 
-    $("#openImportBtn").addEventListener("click", () => $("#importModal").showModal());
-    $("#footerImportBtn").addEventListener("click", () => $("#importModal").showModal());
+    $("#openManualBtn").addEventListener("click", () => $("#manualModal").showModal());
+    $("#heroManualBtn").addEventListener("click", () => $("#manualModal").showModal());
+    $("#emptyManualBtn").addEventListener("click", () => $("#manualModal").showModal());
+    $("#footerManualBtn").addEventListener("click", () => $("#manualModal").showModal());
 
-    // Auto-extract ASIN on paste/input
-    $("#importUrl").addEventListener("input", (e) => {
-      const asin = extractAsin(e.target.value);
-      $("#asinDetectedHint").textContent = asin
-        ? `Detected ASIN: ${asin}`
-        : "Enter a valid Amazon /dp/ URL or 10-character ASIN.";
-    });
+    const openSettings = () => {
+      $("#associateTagInput").value = state.tag;
+      $("#sampleLinkPreview").textContent = `https://www.amazon.in/dp/B0H1JG89ZB?tag=${encodeURIComponent(state.tag)}`;
+      $("#settingsModal").showModal();
+    };
+    $("#openAffiliateSettingsBtn").addEventListener("click", openSettings);
+    $("#footerSettingsBtn").addEventListener("click", openSettings);
 
-    $("#importForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const rawUrl = $("#importUrl").value;
-      const asin = extractAsin(rawUrl);
-      if (!asin) {
-        showToast("Could not detect a 10-character ASIN.");
-        return;
-      }
-
-      const title = $("#importTitle").value.trim();
-      const brand = $("#importBrand").value.trim();
-      const category = $("#importCategory").value;
-      const badge = $("#importBadge").value;
-      const price = parseFloat($("#importPrice").value);
-      const originalPrice = parseFloat($("#importOriginalPrice").value) || price;
-      const highlights = $("#importHighlights")
-        .value.split(",")
-        .map((s) => s.trim())
-        .filter(Boolean);
-      const imageUrl = $("#importImageUrl").value.trim();
-
-      const artworkMap = {
-        mobiles: "phone-pro",
-        audio: "headphones",
-        laptops: "laptop",
-        gaming: "monitor",
-        accessories: "powerbank"
-      };
-
-      const newProduct = {
-        id: `imported-${asin.toLowerCase()}-${Date.now()}`,
-        asin,
-        searchQuery: title,
-        title,
-        brand,
-        category,
-        badge,
-        price,
-        originalPrice,
-        rating: 4.7,
-        reviews: 125,
-        artwork: artworkMap[category] || "phone-pro",
-        accent: "#2563eb",
-        imageUrl: imageUrl || undefined,
-        highlights: highlights.length ? highlights : ["Imported from Amazon"],
-        specs: { ASIN: asin, Brand: brand }
-      };
-
-      state.importedProducts.unshift(newProduct);
-      localStorage.setItem(STORAGE_KEYS.IMPORTED, JSON.stringify(state.importedProducts));
-      $("#importForm").reset();
-      $("#asinDetectedHint").textContent = "ASIN will be auto-extracted from any Amazon URL.";
-      $("#importModal").close();
-      renderBrandPills();
-      renderCatalog();
-      showToast(`Imported ${title}!`);
-    });
-
-    // Settings Form
-    ["associateTagInput", "settingsMarketplace", "linkModeSelect"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", updateSampleLinkPreview);
-      document.getElementById(id).addEventListener("change", updateSampleLinkPreview);
+    $("#associateTagInput").addEventListener("input", (e) => {
+      const t = encodeURIComponent(e.target.value.trim() || "tharun36901-21");
+      $("#sampleLinkPreview").textContent = `https://www.amazon.in/dp/B0H1JG89ZB?tag=${t}`;
     });
 
     $("#settingsForm").addEventListener("submit", (e) => {
       e.preventDefault();
       state.tag = $("#associateTagInput").value.trim() || "tharun36901-21";
-      state.marketplace = $("#settingsMarketplace").value;
-      state.linkMode = $("#linkModeSelect").value;
       localStorage.setItem(STORAGE_KEYS.TAG, state.tag);
-      localStorage.setItem(STORAGE_KEYS.MARKETPLACE, state.marketplace);
-      localStorage.setItem(STORAGE_KEYS.LINK_MODE, state.linkMode);
       $("#settingsModal").close();
       updateBadgesAndTray();
+      renderStatusBanner();
       renderSpotlight();
       renderCatalog();
-      showToast(`Saved Associate Tag: ${state.tag}`);
+      showToast(`Saved tag: ${state.tag}`);
     });
 
-    $("#exportCatalogBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(getAllProducts(), null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "shanntech-amazon-catalog.json";
-      a.click();
-      URL.revokeObjectURL(a.href);
-      showToast("Exported catalog JSON");
+    $("#apiOpTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-api-op]");
+      if (btn) updateApiOpTab(btn.dataset.apiOp);
     });
 
-    $("#resetCatalogBtn").addEventListener("click", () => {
-      state.importedProducts = [];
-      localStorage.removeItem(STORAGE_KEYS.IMPORTED);
-      renderBrandPills();
-      renderCatalog();
-      showToast("Cleared custom imported items");
+    $("#apiForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const val = $("#apiInputValue").value.trim();
+      const category = $("#apiCategory").value;
+      const btn = $("#apiSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Querying Amazon...";
+
+      try {
+        let endpoint = "/api/amazon/search";
+        let payload = { keywords: val, category };
+        if (state.apiOp === "items") {
+          endpoint = "/api/amazon/items";
+          payload = { asins: val.split(",").map((s) => s.trim()), category };
+        } else if (state.apiOp === "variations") {
+          endpoint = "/api/amazon/variations";
+          payload = { asin: val, category };
+        }
+
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `API Error (${res.status})`);
+
+        $("#apiModal").close();
+        showToast(`Imported ${data.items?.length || 0} live Amazon products`);
+        await loadProducts();
+      } catch (err) {
+        const statusEl = $("#apiModalStatus");
+        statusEl.className = "api-banner api-banner-warn";
+        statusEl.textContent = err.message;
+        statusEl.hidden = false;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Run Creators API";
+      }
+    });
+
+    $("#manualUrlOrAsin").addEventListener("input", (e) => {
+      const asin = extractAsin(e.target.value);
+      $("#asinDetectedHint").textContent = asin
+        ? `Detected unique ASIN: ${asin}`
+        : "Enter a valid Amazon.in /dp/ URL or 10-character ASIN.";
+    });
+
+    $("#manualForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const asin = extractAsin($("#manualUrlOrAsin").value);
+      if (!asin) return showToast("Valid 10-character ASIN is required.");
+
+      const payload = {
+        asin,
+        title: $("#manualTitle").value.trim(),
+        brand: $("#manualBrand").value.trim(),
+        category: $("#manualCategory").value,
+        price: $("#manualPrice").value ? Number($("#manualPrice").value) : null,
+        originalPrice: $("#manualOriginalPrice").value ? Number($("#manualOriginalPrice").value) : null,
+        rating: $("#manualRating").value ? Number($("#manualRating").value) : null,
+        imageUrl: $("#manualImageUrl").value.trim() || null,
+        highlights: $("#manualHighlights").value.split(",").map((s) => s.trim()).filter(Boolean)
+      };
+
+      try {
+        if (state.backendOnline) {
+          const res = await fetch("/api/manual-products", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "Failed to save product.");
+        } else {
+          const existing = loadJson(STORAGE_KEYS.LOCAL_MANUAL, []);
+          if (existing.some((p) => p.asin === asin)) throw new Error(`ASIN ${asin} already exists.`);
+          existing.unshift({
+            ...payload,
+            discountPercent:
+              payload.price && payload.originalPrice && payload.originalPrice > payload.price
+                ? Math.round(((payload.originalPrice - payload.price) / payload.originalPrice) * 100)
+                : null,
+            affiliateUrl: `https://www.amazon.in/dp/${asin}?tag=${encodeURIComponent(state.tag)}`,
+            source: "manual"
+          });
+          localStorage.setItem(STORAGE_KEYS.LOCAL_MANUAL, JSON.stringify(existing));
+        }
+
+        $("#manualForm").reset();
+        $("#asinDetectedHint").textContent = "10-character ASIN will be extracted automatically.";
+        $("#manualModal").close();
+        showToast(`Added ${payload.title} (${asin})`);
+        await loadProducts();
+      } catch (err) {
+        showToast(err.message);
+      }
     });
   }
 
-  // === Init ===
   applyTheme();
   bindEvents();
-  updateBadgesAndTray();
-  renderBrandPills();
-  renderSpotlight();
-  renderCatalog();
+  loadProducts();
 })();
