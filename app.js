@@ -148,7 +148,7 @@
 
   function renderSpotlight() {
     const products = getAllProducts();
-    const featured = products.find((p) => p.id.startsWith("iqoo-13")) || products[0];
+    const featured = products.find((p) => p.id === "iqoo-z11-lite-4-64-solar") || products[0];
     if (!featured) return;
     const discount = getDiscountPct(featured);
     const url = buildAffiliateUrl(featured);
