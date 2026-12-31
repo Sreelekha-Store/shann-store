@@ -208,3 +208,38 @@ test("HTTP server supports SearchItems, GetItems, GetVariations with mocked Crea
     server.close();
   }
 });
+
+test("multi-brand mobile normalization (iQOO, POCO, Vivo, Samsung, OnePlus) preserves unique ASINs & images", () => {
+  const samples = [
+    { brand: "iQOO", asin: "B0H1JG89ZB", title: "iQOO Z10 Lite 5G (Titanium Blue, 4GB RAM, 64GB)", img: "https://m.media-amazon.com/images/I/iqoo-z10-lite.jpg" },
+    { brand: "POCO", asin: "B0DLW1L5PR", title: "POCO C85X 5G (Emerald Green, 4GB RAM, 64GB)", img: "https://m.media-amazon.com/images/I/poco-c85x.jpg" },
+    { brand: "vivo", asin: "B0F2HCGXTB", title: "vivo T5 Lite 5G (Twilight Shadow, 4GB RAM, 128GB)", img: "https://m.media-amazon.com/images/I/vivo-t5-lite.jpg" },
+    { brand: "Samsung", asin: "B0D7Z8FJZ9", title: "Samsung Galaxy M35 5G (DayBreak Blue, 8GB RAM, 128GB)", img: "https://m.media-amazon.com/images/I/samsung-m35.jpg" },
+    { brand: "OnePlus", asin: "B0D7VGCPDL", title: "OnePlus Nord 4 5G (Obsidian Midnight, 12GB RAM, 256GB)", img: null }
+  ];
+
+  const normalized = samples.map((s) =>
+    normalizeAmazonItem(
+      {
+        asin: s.asin,
+        itemInfo: {
+          title: { displayValue: s.title },
+          byLineInfo: { brand: { displayValue: s.brand } }
+        },
+        images: s.img ? { primary: { large: { url: s.img } } } : undefined
+      },
+      "mobiles",
+      "tharun36901-21"
+    )
+  );
+
+  const asins = new Set(normalized.map((p) => p.asin));
+  const imgs = normalized.map((p) => p.imageUrl).filter(Boolean);
+  assert.equal(asins.size, 5);
+  assert.equal(new Set(imgs).size, 4);
+  assert.equal(normalized[4].imageUrl, null);
+  for (const p of normalized) {
+    assert.match(p.asin, /^[A-Z0-9]{10}$/);
+    assert.ok(p.affiliateUrl.includes("tag=tharun36901-21"));
+  }
+});

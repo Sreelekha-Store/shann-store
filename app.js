@@ -117,14 +117,14 @@
       if (data.partnerTag && !localStorage.getItem(STORAGE_KEYS.TAG)) {
         state.tag = data.partnerTag;
       }
-      state.products = Array.isArray(data.products) ? data.products : [];
+      state.products = (Array.isArray(data.products) ? data.products : []).filter((p) => /^[A-Z0-9]{10}$/i.test(p.asin || ""));
       if (data.refreshError) {
         state.apiError = `Auto-refresh warning: ${data.refreshError}`;
       }
     } catch {
       state.backendOnline = false;
       state.apiConfigured = false;
-      state.products = loadJson(STORAGE_KEYS.LOCAL_MANUAL, []);
+      state.products = loadJson(STORAGE_KEYS.LOCAL_MANUAL, []).filter((p) => /^[A-Z0-9]{10}$/i.test(p.asin || ""));
       state.apiError =
         "Backend server is not connected. Start `node server.js` for Amazon Creators API & server persistence; local manual products are still available.";
     } finally {
@@ -198,10 +198,10 @@
     return list;
   }
 
-  // === Image Helper (Real Amazon Image or Honest Fallback) ===
+  // === Image Helper (Real Amazon Image or Neutral Fallback) ===
   function renderProductImage(product) {
     if (!product.imageUrl) {
-      return `<div class="img-fallback"><span>📷</span><small>No Amazon image available</small></div>`;
+      return `<div class="img-fallback"><span>📷</span><small>Image unavailable</small></div>`;
     }
     return `<img src="${escapeHtml(product.imageUrl)}" alt="${escapeHtml(product.title)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'img-fallback',innerHTML:'<span>📷</span><small>Image unavailable</small>'}))" />`;
   }
