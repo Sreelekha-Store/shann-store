@@ -124,12 +124,15 @@
     } catch {
       state.backendOnline = false;
       state.apiConfigured = false;
-      let staticProducts = [];
+      let staticProducts = Array.isArray(window.VERIFIED_MANUAL_PRODUCTS) ? window.VERIFIED_MANUAL_PRODUCTS : [];
       try {
         const staticRes = await fetch("data/manual-products.json");
-        if (staticRes.ok) staticProducts = await staticRes.json();
+        if (staticRes.ok) {
+          const fetched = await staticRes.json();
+          if (Array.isArray(fetched) && fetched.length > 0) staticProducts = fetched;
+        }
       } catch {
-        // ignore if unavailable
+        // file:// or offline: keep window.VERIFIED_MANUAL_PRODUCTS
       }
       const localManual = loadJson(STORAGE_KEYS.LOCAL_MANUAL, []);
       const byAsin = new Map();
