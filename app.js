@@ -124,9 +124,21 @@
     } catch {
       state.backendOnline = false;
       state.apiConfigured = false;
-      state.products = loadJson(STORAGE_KEYS.LOCAL_MANUAL, []).filter((p) => /^[A-Z0-9]{10}$/i.test(p.asin || ""));
+      let staticProducts = [];
+      try {
+        const staticRes = await fetch("data/manual-products.json");
+        if (staticRes.ok) staticProducts = await staticRes.json();
+      } catch {
+        // ignore if unavailable
+      }
+      const localManual = loadJson(STORAGE_KEYS.LOCAL_MANUAL, []);
+      const byAsin = new Map();
+      for (const p of [...staticProducts, ...localManual]) {
+        if (/^[A-Z0-9]{10}$/i.test(p.asin || "")) byAsin.set(p.asin.toUpperCase(), p);
+      }
+      state.products = Array.from(byAsin.values());
       state.apiError =
-        "Backend server is not connected. Start `node server.js` for Amazon Creators API & server persistence; local manual products are still available.";
+        "Backend server is not connected. Start `node server.js` for Amazon Creators API & server persistence; verified manual ASINs are shown below.";
     } finally {
       state.loading = false;
       renderStatusBanner();
@@ -312,6 +324,20 @@
       grid.innerHTML = "";
       empty.hidden = false;
       $("#resetFiltersBtn").hidden = state.products.length === 0;
+      const catLink = $("#emptyCategoryAmazonLink");
+      if (catLink) {
+        const qMap = {
+          groceries: "amazon+fresh+groceries",
+          clothing: "mens+womens+clothing",
+          laptops: "laptops",
+          electronics: "electronics",
+          accessories: "mobile+accessories",
+          mobiles: "5g+mobiles",
+          all: "deals"
+        };
+        catLink.href = `https://www.amazon.in/s?k=${qMap[state.category] || "deals"}&tag=${encodeURIComponent(state.tag)}`;
+        catLink.textContent = `Shop ${state.category === "all" ? "Amazon.in" : state.category} on Amazon.in ↗`;
+      }
       return;
     }
 
