@@ -10,9 +10,9 @@
   };
 
   const state = {
-    tag: localStorage.getItem(STORAGE_KEYS.TAG) || "shann-21",
+    tag: localStorage.getItem(STORAGE_KEYS.TAG) || "tharun36901-21",
     marketplace: localStorage.getItem(STORAGE_KEYS.MARKETPLACE) || "amazon.in",
-    linkMode: localStorage.getItem(STORAGE_KEYS.LINK_MODE) || "asin",
+    linkMode: localStorage.getItem(STORAGE_KEYS.LINK_MODE) || "search",
     importedProducts: loadJson(STORAGE_KEYS.IMPORTED, []),
     savedIds: new Set(loadJson(STORAGE_KEYS.SAVED, [])),
     compareIds: loadJson(STORAGE_KEYS.COMPARE, []),
@@ -50,7 +50,7 @@
   }
 
   function buildAffiliateUrl(product) {
-    const tag = encodeURIComponent(state.tag.trim() || "shann-20");
+    const tag = encodeURIComponent(state.tag.trim() || "tharun36901-21");
     const host = `https://www.${state.marketplace}`;
     if (state.linkMode === "asin" && product.asin && /^[A-Z0-9]{10}$/i.test(product.asin)) {
       return `${host}/dp/${product.asin.toUpperCase()}?tag=${tag}`;
@@ -425,7 +425,7 @@
   }
 
   function updateSampleLinkPreview() {
-    const tag = encodeURIComponent($("#associateTagInput").value.trim() || "shann-20");
+    const tag = encodeURIComponent($("#associateTagInput").value.trim() || "tharun36901-21");
     const host = `https://www.${$("#settingsMarketplace").value}`;
     const mode = $("#linkModeSelect").value;
     $("#sampleLinkPreview").textContent =
@@ -678,7 +678,7 @@
 
     $("#settingsForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      state.tag = $("#associateTagInput").value.trim() || "shann-20";
+      state.tag = $("#associateTagInput").value.trim() || "tharun36901-21";
       state.marketplace = $("#settingsMarketplace").value;
       state.linkMode = $("#linkModeSelect").value;
       localStorage.setItem(STORAGE_KEYS.TAG, state.tag);
