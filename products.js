@@ -537,6 +537,301 @@
     });
   });
 
+  // Top Amazon.in Mobiles across Apple, Samsung, OnePlus, Google, Xiaomi, Realme, Motorola, Nothing
+  const OTHER_BRAND_MODELS = [
+    {
+      baseId: "iphone-16-pro-max-in",
+      asin: "B0DHJH2GZL",
+      name: "Apple iPhone 16 Pro Max",
+      brand: "Apple",
+      series: "Flagship",
+      category: "flagship",
+      badge: "Flagship",
+      display: "6.9\" Super Retina XDR (120Hz)",
+      chip: "Apple A18 Pro",
+      camera: "48MP Fusion + 5x Telephoto",
+      battery: "Up to 33 hrs playback",
+      rating: 4.8,
+      reviews: 3420,
+      accent: "#334155",
+      variants: [
+        { ram: "8GB", storage: "256GB", color: "Desert Titanium", price: 134900, mrp: 144900 },
+        { ram: "8GB", storage: "512GB", color: "Natural Titanium", price: 154900, mrp: 164900 }
+      ]
+    },
+    {
+      baseId: "iphone-16-in",
+      asin: "B0DHJ896K5",
+      name: "Apple iPhone 16",
+      brand: "Apple",
+      series: "Flagship",
+      category: "flagship",
+      badge: "Popular",
+      display: "6.1\" Super Retina XDR",
+      chip: "Apple A18",
+      camera: "48MP Fusion Camera",
+      battery: "Up to 22 hrs playback",
+      rating: 4.8,
+      reviews: 2890,
+      accent: "#1d4ed8",
+      variants: [
+        { ram: "8GB", storage: "128GB", color: "Ultramarine", price: 73900, mrp: 79900 },
+        { ram: "8GB", storage: "256GB", color: "Black", price: 83900, mrp: 89900 }
+      ]
+    },
+    {
+      baseId: "iphone-15-in",
+      asin: "",
+      name: "Apple iPhone 15",
+      brand: "Apple",
+      series: "Flagship",
+      category: "flagship",
+      badge: "Best Seller",
+      display: "6.1\" Super Retina XDR",
+      chip: "Apple A16 Bionic",
+      camera: "48MP Main + 2x Telephoto",
+      battery: "USB-C • All-day battery",
+      rating: 4.7,
+      reviews: 12400,
+      accent: "#0284c7",
+      variants: [
+        { ram: "6GB", storage: "128GB", color: "Black", price: 59999, mrp: 69900 },
+        { ram: "6GB", storage: "128GB", color: "Blue", price: 59999, mrp: 69900 }
+      ]
+    },
+    {
+      baseId: "galaxy-s25-ultra-in",
+      asin: "B0DP3G4MKQ",
+      name: "Samsung Galaxy S25 Ultra 5G",
+      brand: "Samsung",
+      series: "Flagship",
+      category: "flagship",
+      badge: "Galaxy AI",
+      display: "6.9\" QHD+ Dynamic AMOLED 2X",
+      chip: "Snapdragon 8 Elite",
+      camera: "200MP Quad Telephoto + S Pen",
+      battery: "5,000 mAh • 45W",
+      rating: 4.8,
+      reviews: 2180,
+      accent: "#1e3a8a",
+      variants: [
+        { ram: "12GB", storage: "256GB", color: "Titanium Silverblue", price: 119999, mrp: 129999 },
+        { ram: "12GB", storage: "512GB", color: "Titanium Black", price: 131999, mrp: 141999 }
+      ]
+    },
+    {
+      baseId: "galaxy-a55-in",
+      asin: "B0CWPBBQ3M",
+      name: "Samsung Galaxy A55 5G",
+      brand: "Samsung",
+      series: "Galaxy A",
+      category: "neo",
+      badge: "IP67 Metal",
+      display: "6.6\" Super AMOLED (120Hz)",
+      chip: "Exynos 1480",
+      camera: "50MP OIS Triple Camera",
+      battery: "5,000 mAh • 25W",
+      rating: 4.5,
+      reviews: 4120,
+      accent: "#0f172a",
+      variants: [
+        { ram: "8GB", storage: "128GB", color: "Awesome Iceblue", price: 36999, mrp: 42999 },
+        { ram: "8GB", storage: "256GB", color: "Awesome Navy", price: 39999, mrp: 45999 }
+      ]
+    },
+    {
+      baseId: "galaxy-m35-in",
+      asin: "B0D7Z8FJZ9",
+      name: "Samsung Galaxy M35 5G",
+      brand: "Samsung",
+      series: "Galaxy M",
+      category: "z-series",
+      badge: "6000mAh",
+      display: "6.6\" Super AMOLED (120Hz)",
+      chip: "Exynos 1380",
+      camera: "50MP OIS Triple Camera",
+      battery: "6,000 mAh • Gorilla Glass Victus+",
+      rating: 4.4,
+      reviews: 9600,
+      accent: "#1d4ed8",
+      variants: [
+        { ram: "6GB", storage: "128GB", color: "Moonlight Blue", price: 14999, mrp: 24499 },
+        { ram: "8GB", storage: "128GB", color: "DayBreak Blue", price: 16999, mrp: 25999 }
+      ]
+    },
+    {
+      baseId: "oneplus-13-in",
+      asin: "B0DQ83T2R7",
+      name: "OnePlus 13 5G",
+      brand: "OnePlus",
+      series: "Flagship",
+      category: "flagship",
+      badge: "Hasselblad",
+      display: "6.82\" 2K ProXDR AMOLED",
+      chip: "Snapdragon 8 Elite",
+      camera: "50MP Triple Hasselblad",
+      battery: "6,000 mAh • 100W",
+      rating: 4.7,
+      reviews: 1980,
+      accent: "#0f766e",
+      variants: [
+        { ram: "12GB", storage: "256GB", color: "Midnight Ocean", price: 69999, mrp: 74999 },
+        { ram: "16GB", storage: "512GB", color: "Black Eclipse", price: 76999, mrp: 81999 }
+      ]
+    },
+    {
+      baseId: "oneplus-13r-in",
+      asin: "B0DP96J3KT",
+      name: "OnePlus 13R 5G",
+      brand: "OnePlus",
+      series: "OnePlus R",
+      category: "neo",
+      badge: "Best Seller",
+      display: "6.78\" 1.5K LTPO AMOLED",
+      chip: "Snapdragon 8 Gen 3",
+      camera: "50MP Sony LYT-700 + 50MP 2x",
+      battery: "6,000 mAh • 80W",
+      rating: 4.7,
+      reviews: 3450,
+      accent: "#334155",
+      variants: [
+        { ram: "12GB", storage: "256GB", color: "Nebula Noir", price: 42999, mrp: 44999 },
+        { ram: "16GB", storage: "512GB", color: "Astral Trail", price: 49999, mrp: 51999 }
+      ]
+    },
+    {
+      baseId: "oneplus-nord-ce4-in",
+      asin: "",
+      name: "OnePlus Nord CE 4 5G",
+      brand: "OnePlus",
+      series: "Nord",
+      category: "z-series",
+      badge: "100W Charge",
+      display: "6.7\" FHD+ AMOLED (120Hz)",
+      chip: "Snapdragon 7 Gen 3",
+      camera: "50MP Sony LYT-600 OIS",
+      battery: "5,500 mAh • 100W SUPERVOOC",
+      rating: 4.5,
+      reviews: 11200,
+      accent: "#059669",
+      variants: [
+        { ram: "8GB", storage: "128GB", color: "Celadon Marble", price: 22999, mrp: 24999 },
+        { ram: "8GB", storage: "256GB", color: "Dark Chrome", price: 24999, mrp: 26999 }
+      ]
+    },
+    {
+      baseId: "redmi-note-14-pro-in",
+      asin: "",
+      name: "Redmi Note 14 Pro 5G",
+      brand: "Xiaomi",
+      series: "Redmi Note",
+      category: "z-series",
+      badge: "Curved AMOLED",
+      display: "6.67\" 1.5K Curved AMOLED",
+      chip: "Dimensity 7300 Ultra",
+      camera: "50MP Sony LYT-600 OIS",
+      battery: "5,500 mAh • IP68",
+      rating: 4.4,
+      reviews: 3100,
+      accent: "#7c3aed",
+      variants: [
+        { ram: "8GB", storage: "128GB", color: "Titan Black", price: 23999, mrp: 28999 },
+        { ram: "8GB", storage: "256GB", color: "Phantom Purple", price: 25999, mrp: 30999 }
+      ]
+    },
+    {
+      baseId: "redmi-13-5g-in",
+      asin: "",
+      name: "Redmi 13 5G",
+      brand: "Xiaomi",
+      series: "Redmi",
+      category: "budget",
+      badge: "108MP 5G",
+      display: "6.79\" FHD+ (120Hz)",
+      chip: "Snapdragon 4 Gen 2 AE",
+      camera: "108MP Pro-Grade Camera",
+      battery: "5,030 mAh • 33W",
+      rating: 4.3,
+      reviews: 15800,
+      accent: "#0ea5e9",
+      variants: [
+        { ram: "6GB", storage: "128GB", color: "Hawaiian Blue", price: 12499, mrp: 17999 },
+        { ram: "8GB", storage: "128GB", color: "Black Diamond", price: 13999, mrp: 19999 }
+      ]
+    },
+    {
+      baseId: "realme-narzo-70-in",
+      asin: "",
+      name: "Realme NARZO 70 5G",
+      brand: "Realme",
+      series: "Narzo",
+      category: "budget",
+      badge: "AMOLED 5G",
+      display: "6.67\" AMOLED (120Hz)",
+      chip: "Dimensity 7050 5G",
+      camera: "50MP AI Camera",
+      battery: "5,000 mAh • 45W",
+      rating: 4.4,
+      reviews: 7400,
+      accent: "#0284c7",
+      variants: [
+        { ram: "6GB", storage: "128GB", color: "Ice Blue", price: 14999, mrp: 19999 },
+        { ram: "8GB", storage: "128GB", color: "Forest Green", price: 15999, mrp: 20999 }
+      ]
+    },
+    {
+      baseId: "nothing-2a-in",
+      asin: "",
+      name: "Nothing Phone (2a) 5G",
+      brand: "Nothing",
+      series: "Glyph",
+      category: "z-series",
+      badge: "Glyph UI",
+      display: "6.7\" Flexible AMOLED (120Hz)",
+      chip: "Dimensity 7200 Pro",
+      camera: "50MP Dual OIS Camera",
+      battery: "5,000 mAh • 45W",
+      rating: 4.5,
+      reviews: 5900,
+      accent: "#1e293b",
+      variants: [
+        { ram: "8GB", storage: "128GB", color: "Black", price: 21999, mrp: 25999 },
+        { ram: "8GB", storage: "256GB", color: "White", price: 23999, mrp: 27999 }
+      ]
+    }
+  ];
+
+  OTHER_BRAND_MODELS.forEach((m) => {
+    m.variants.forEach((v, idx) => {
+      const slug = `${m.baseId}-${v.ram.toLowerCase()}-${v.storage.toLowerCase()}-${v.color.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+      catalog.push({
+        id: slug,
+        asin: m.asin || "",
+        searchQuery: `${m.name} ${v.color} ${v.ram} ${v.storage}`,
+        title: `${m.name} (${v.color}, ${v.ram} RAM, ${v.storage})`,
+        brand: m.brand,
+        series: m.series,
+        category: m.category,
+        badge: idx === 0 ? m.badge : `${v.ram}/${v.storage}`,
+        price: v.price,
+        originalPrice: v.mrp,
+        rating: m.rating,
+        reviews: m.reviews + idx * 19,
+        artwork: "phone-pro",
+        accent: m.accent,
+        highlights: [m.display, m.chip, m.camera, m.battery],
+        specs: {
+          Brand: m.brand,
+          Display: m.display,
+          Processor: m.chip,
+          Memory: `${v.ram} RAM / ${v.storage}`,
+          Color: v.color,
+          Battery: m.battery
+        }
+      });
+    });
+  });
+
   window.DEFAULT_PRODUCTS = catalog;
 })();
 
