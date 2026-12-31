@@ -148,7 +148,7 @@
 
   function renderSpotlight() {
     const products = getAllProducts();
-    const featured = products.find((p) => p.id === "galaxy-s25-ultra") || products[0];
+    const featured = products.find((p) => p.id.startsWith("iqoo-13")) || products[0];
     if (!featured) return;
     const discount = getDiscountPct(featured);
     const url = buildAffiliateUrl(featured);

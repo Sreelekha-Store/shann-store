@@ -1,449 +1,537 @@
-// Curated Amazon Associate Catalog — Mobiles & Top Brand Electronics
-// Each item includes ASIN, searchQuery fallback for international marketplaces, specs, and vector artwork style.
+// Curated Amazon.in Associate Catalog — 108+ iQOO 5G Mobile Variants
+// Every item links to Amazon.in with Associate ID tharun36901-21.
 
-window.DEFAULT_PRODUCTS = [
-  // === MOBILES ===
-  {
-    id: "iphone-16-pro-max",
-    asin: "B0DHJH2GZL",
-    searchQuery: "Apple iPhone 16 Pro Max 256GB",
-    title: "Apple iPhone 16 Pro Max (256GB)",
-    brand: "Apple",
-    category: "mobiles",
-    badge: "Editor's Pick",
-    price: 134900,
-    originalPrice: 144900,
-    rating: 4.8,
-    reviews: 3420,
-    artwork: "phone-pro",
-    accent: "#475569",
-    highlights: [
-      "6.9-inch Super Retina XDR ProMotion OLED",
-      "A18 Pro chip with 6-core GPU & Apple Intelligence",
-      "48MP Fusion + 5x Telephoto Tetraprism Camera",
-      "Grade 5 Titanium design with Camera Control"
-    ],
-    specs: {
-      Display: "6.9\" LTPO OLED (120Hz)",
-      Processor: "Apple A18 Pro (3nm)",
-      Storage: "256GB NVMe",
-      Battery: "Up to 33 hrs video playback"
-    }
-  },
-  {
-    id: "galaxy-s25-ultra",
-    asin: "B0DP3G4MKQ",
-    searchQuery: "Samsung Galaxy S25 Ultra 256GB",
-    title: "Samsung Galaxy S25 Ultra (256GB)",
-    brand: "Samsung",
-    category: "mobiles",
-    badge: "Best Seller",
-    price: 119999,
-    originalPrice: 129999,
-    rating: 4.8,
-    reviews: 2180,
-    artwork: "phone-ultra",
-    accent: "#1e3a8a",
-    highlights: [
-      "6.9-inch QHD+ Dynamic AMOLED 2X Anti-Reflective",
-      "Snapdragon 8 Elite for Galaxy",
-      "200MP Quad Telephoto Camera + Built-in S Pen",
-      "Galaxy AI Live Translate & ProVisual Engine"
-    ],
-    specs: {
-      Display: "6.9\" QHD+ AMOLED (120Hz)",
-      Processor: "Snapdragon 8 Elite",
-      Storage: "256GB / 12GB RAM",
-      Battery: "5,000 mAh • 45W Fast Charge"
-    }
-  },
-  {
-    id: "pixel-9-pro",
-    asin: "B0D7HV27B9",
-    searchQuery: "Google Pixel 9 Pro 128GB",
-    title: "Google Pixel 9 Pro (128GB)",
-    brand: "Google",
-    category: "mobiles",
-    badge: "Top Deal",
-    price: 94999,
-    originalPrice: 109999,
-    rating: 4.7,
-    reviews: 1640,
-    artwork: "phone-pixel",
-    accent: "#334155",
-    highlights: [
-      "6.3-inch Super Actua LTPO OLED (3000 nits)",
-      "Google Tensor G4 + 16GB RAM for Gemini AI",
-      "50MP Main + 48MP 5x Telephoto + 48MP Ultrawide",
-      "7 years of OS, security & Pixel Drop updates"
-    ],
-    specs: {
-      Display: "6.3\" Super Actua OLED (120Hz)",
-      Processor: "Google Tensor G4",
-      Storage: "128GB / 16GB RAM",
-      Battery: "4,700 mAh • 24+ hr battery"
-    }
-  },
-  {
-    id: "oneplus-13",
-    asin: "B0DQ83T2R7",
-    searchQuery: "OnePlus 13 5G 256GB",
-    title: "OnePlus 13 5G (256GB)",
-    brand: "OnePlus",
-    category: "mobiles",
-    badge: "Fastest Charge",
-    price: 69999,
-    originalPrice: 74999,
-    rating: 4.7,
-    reviews: 980,
-    artwork: "phone-oneplus",
-    accent: "#0f766e",
-    highlights: [
-      "6.82-inch 2K ProXDR AMOLED (DisplayMate A++)",
-      "Snapdragon 8 Elite + 6,000mAh Silicon-Carbon Battery",
-      "Hasselblad 50MP Triple Camera System",
-      "80W SUPERVOOC + 50W AIRVOOC Wireless"
-    ],
-    specs: {
-      Display: "6.82\" 2K AMOLED (120Hz)",
-      Processor: "Snapdragon 8 Elite",
-      Storage: "256GB / 12GB RAM",
-      Battery: "6,000 mAh • 80W Wired"
-    }
-  },
-  {
-    id: "galaxy-z-flip6",
-    asin: "B0D1XD1ZV3",
-    searchQuery: "Samsung Galaxy Z Flip6 256GB",
-    title: "Samsung Galaxy Z Flip6 (256GB)",
-    brand: "Samsung",
-    category: "mobiles",
-    badge: "Foldable Deal",
-    price: 89999,
-    originalPrice: 109999,
-    rating: 4.6,
-    reviews: 1120,
-    artwork: "phone-flip",
-    accent: "#2563eb",
-    highlights: [
-      "6.7-inch Foldable Dynamic AMOLED + 3.4\" FlexWindow",
-      "50MP Wide Camera with AI Auto Zoom",
-      "Snapdragon 8 Gen 3 + Vapor Chamber Cooling",
-      "IP48 Dust & Water Resistant Armor Aluminum"
-    ],
-    specs: {
-      Display: "6.7\" Foldable + 3.4\" Cover",
-      Processor: "Snapdragon 8 Gen 3",
-      Storage: "256GB / 12GB RAM",
-      Battery: "4,000 mAh"
-    }
-  },
-  {
-    id: "iphone-16",
-    asin: "B0DHJ896K5",
-    searchQuery: "Apple iPhone 16 128GB",
-    title: "Apple iPhone 16 (128GB)",
-    brand: "Apple",
-    category: "mobiles",
-    badge: "Popular",
-    price: 73900,
-    originalPrice: 79900,
-    rating: 4.8,
-    reviews: 2890,
-    artwork: "phone-pro",
-    accent: "#1d4ed8",
-    highlights: [
-      "6.1-inch Super Retina XDR OLED Display",
-      "A18 Chip with Action Button & Camera Control",
-      "48MP Fusion Camera + Spatial Video Capture",
-      "USB-C & MagSafe Wireless Charging"
-    ],
-    specs: {
-      Display: "6.1\" Super Retina XDR",
-      Processor: "Apple A18",
-      Storage: "128GB",
-      Battery: "Up to 22 hrs video playback"
-    }
-  },
+(function () {
+  const IQOO_MODELS = [
+    // === FLAGSHIP SERIES ===
+    {
+      baseId: "iqoo-13",
+      name: "iQOO 13 5G",
+      series: "Flagship",
+      badge: "Flagship Killer",
+      display: "6.82\" 2K LTPO AMOLED (144Hz)",
+      chip: "Snapdragon 8 Elite",
+      battery: "6,000 mAh • 120W FlashCharge",
+      camera: "50MP Sony IMX921 + 50MP Telephoto + 50MP UW",
+      rating: 4.8,
+      reviews: 1840,
+      accent: "#0f172a",
+      variants: [
+        { ram: "12GB", storage: "256GB", color: "Legend", price: 54999, mrp: 59999 },
+        { ram: "12GB", storage: "256GB", color: "Nardo Grey", price: 54999, mrp: 59999 },
+        { ram: "16GB", storage: "512GB", color: "Legend", price: 59999, mrp: 65999 },
+        { ram: "16GB", storage: "512GB", color: "Nardo Grey", price: 59999, mrp: 65999 }
+      ]
+    },
+    {
+      baseId: "iqoo-12",
+      name: "iQOO 12 5G",
+      series: "Flagship",
+      badge: "Best Seller",
+      display: "6.78\" 1.5K LTPO AMOLED (144Hz)",
+      chip: "Snapdragon 8 Gen 3",
+      battery: "5,000 mAh • 120W FlashCharge",
+      camera: "50MP Astro + 64MP 3x Periscope + 50MP UW",
+      rating: 4.7,
+      reviews: 4920,
+      accent: "#dc2626",
+      variants: [
+        { ram: "12GB", storage: "256GB", color: "Legend", price: 45999, mrp: 59999 },
+        { ram: "12GB", storage: "256GB", color: "Alpha", price: 45999, mrp: 59999 },
+        { ram: "12GB", storage: "256GB", color: "Desert Red", price: 46999, mrp: 59999 },
+        { ram: "16GB", storage: "512GB", color: "Legend", price: 50999, mrp: 64999 },
+        { ram: "16GB", storage: "512GB", color: "Alpha", price: 50999, mrp: 64999 }
+      ]
+    },
+    {
+      baseId: "iqoo-11",
+      name: "iQOO 11 5G",
+      series: "Flagship",
+      badge: "2K AMOLED",
+      display: "6.78\" 2K E6 AMOLED (144Hz)",
+      chip: "Snapdragon 8 Gen 2",
+      battery: "5,000 mAh • 120W FlashCharge",
+      camera: "50MP GN5 OIS + 13MP 2x Telephoto",
+      rating: 4.6,
+      reviews: 3150,
+      accent: "#1e3a8a",
+      variants: [
+        { ram: "8GB", storage: "256GB", color: "Legend", price: 41999, mrp: 61999 },
+        { ram: "8GB", storage: "256GB", color: "Alpha", price: 41999, mrp: 61999 },
+        { ram: "16GB", storage: "256GB", color: "Legend", price: 44999, mrp: 66999 },
+        { ram: "16GB", storage: "256GB", color: "Alpha", price: 44999, mrp: 66999 }
+      ]
+    },
+    {
+      baseId: "iqoo-9t",
+      name: "iQOO 9T 5G",
+      series: "Flagship",
+      badge: "V1+ Chip",
+      display: "6.78\" E5 AMOLED (120Hz)",
+      chip: "Snapdragon 8+ Gen 1",
+      battery: "4,700 mAh • 120W FlashCharge",
+      camera: "50MP GN5 OIS + 13MP UW + 12MP Portrait",
+      rating: 4.5,
+      reviews: 2680,
+      accent: "#334155",
+      variants: [
+        { ram: "8GB", storage: "128GB", color: "Legend", price: 37999, mrp: 54999 },
+        { ram: "8GB", storage: "128GB", color: "Alpha", price: 37999, mrp: 54999 },
+        { ram: "12GB", storage: "256GB", color: "Legend", price: 41999, mrp: 59999 },
+        { ram: "12GB", storage: "256GB", color: "Alpha", price: 41999, mrp: 59999 }
+      ]
+    },
+    {
+      baseId: "iqoo-9-pro",
+      name: "iQOO 9 Pro 5G",
+      series: "Flagship",
+      badge: "Gimbal OIS",
+      display: "6.78\" 2K E5 LTPO AMOLED (120Hz)",
+      chip: "Snapdragon 8 Gen 1",
+      battery: "4,700 mAh • 120W + 50W Wireless",
+      camera: "50MP Gimbal + 50MP Fisheye UW",
+      rating: 4.5,
+      reviews: 1420,
+      accent: "#1e293b",
+      variants: [
+        { ram: "8GB", storage: "256GB", color: "Legend", price: 44990, mrp: 74990 },
+        { ram: "8GB", storage: "256GB", color: "Dark Cruise", price: 44990, mrp: 74990 },
+        { ram: "12GB", storage: "256GB", color: "Legend", price: 48990, mrp: 79990 },
+        { ram: "12GB", storage: "256GB", color: "Dark Cruise", price: 48990, mrp: 79990 }
+      ]
+    },
+    {
+      baseId: "iqoo-9",
+      name: "iQOO 9 5G",
+      series: "Flagship",
+      badge: "Gaming Pro",
+      display: "6.56\" AMOLED (120Hz)",
+      chip: "Snapdragon 888+",
+      battery: "4,350 mAh • 120W FlashCharge",
+      camera: "48MP IMX598 Gimbal + 13MP Portrait",
+      rating: 4.4,
+      reviews: 2110,
+      accent: "#ea580c",
+      variants: [
+        { ram: "8GB", storage: "128GB", color: "Legend", price: 31990, mrp: 49990 },
+        { ram: "8GB", storage: "128GB", color: "Alpha", price: 31990, mrp: 49990 },
+        { ram: "12GB", storage: "256GB", color: "Phoenix", price: 34990, mrp: 54990 },
+        { ram: "12GB", storage: "256GB", color: "Legend", price: 34990, mrp: 54990 }
+      ]
+    },
 
-  // === AUDIO ===
-  {
-    id: "sony-wh1000xm5",
-    asin: "B09XS7JWHH",
-    searchQuery: "Sony WH-1000XM5 Wireless Headphones",
-    title: "Sony WH-1000XM5 Wireless ANC Headphones",
-    brand: "Sony",
-    category: "audio",
-    badge: "Best Seller",
-    price: 27990,
-    originalPrice: 34990,
-    rating: 4.7,
-    reviews: 18450,
-    artwork: "headphones",
-    accent: "#1e293b",
-    highlights: [
-      "Industry-leading Dual Processor Noise Cancellation",
-      "8 Microphones for crystal-clear hands-free calls",
-      "30-hour battery life with 3-min quick charge",
-      "Multipoint Bluetooth + LDAC Hi-Res Audio"
-    ],
-    specs: {
-      Driver: "30mm Precision Dynamic",
-      ANC: "8-Mic Auto NC Optimizer",
-      Battery: "Up to 30 hrs (ANC on)",
-      Weight: "250g"
-    }
-  },
-  {
-    id: "airpods-pro-2",
-    asin: "B0D1XD1ZV4",
-    searchQuery: "Apple AirPods Pro 2 USB-C",
-    title: "Apple AirPods Pro (2nd Gen, USB-C)",
-    brand: "Apple",
-    category: "audio",
-    badge: "Top Deal",
-    price: 18990,
-    originalPrice: 24900,
-    rating: 4.8,
-    reviews: 42300,
-    artwork: "earbuds",
-    accent: "#0284c7",
-    highlights: [
-      "Apple H2 Chip with 2x Active Noise Cancellation",
-      "Adaptive Audio & Conversation Awareness",
-      "Hearing Aid & Hearing Protection clinical features",
-      "MagSafe Charging Case (USB-C) with Find My"
-    ],
-    specs: {
-      Chip: "Apple H2",
-      ANC: "Adaptive Transparency + ANC",
-      Battery: "6 hrs buds / 30 hrs with case",
-      Resistance: "IP54 Dust & Sweat"
-    }
-  },
-  {
-    id: "bose-qc-ultra",
-    asin: "B0CCZ26B5V",
-    searchQuery: "Bose QuietComfort Ultra Headphones",
-    title: "Bose QuietComfort Ultra Headphones",
-    brand: "Bose",
-    category: "audio",
-    badge: "Spatial Audio",
-    price: 29900,
-    originalPrice: 35900,
-    rating: 4.6,
-    reviews: 4120,
-    artwork: "headphones",
-    accent: "#475569",
-    highlights: [
-      "World-class Bose QuietComfort Noise Cancellation",
-      "Bose Immersive Spatial Audio with CustomTune",
-      "Snapdragon Sound & aptX Adaptive lossless",
-      "24-hour battery life with plush leatherette cushions"
-    ],
-    specs: {
-      Audio: "Bose Immersive Audio",
-      ANC: "Quiet / Aware / Immersion",
-      Battery: "Up to 24 hrs",
-      Connectivity: "Bluetooth 5.3 + 2.5mm"
-    }
-  },
+    // === NEO SERIES ===
+    {
+      baseId: "iqoo-neo-10r",
+      name: "iQOO Neo 10R 5G",
+      series: "Neo Series",
+      badge: "New Launch",
+      display: "6.78\" 1.5K AMOLED (144Hz)",
+      chip: "Snapdragon 8s Gen 3",
+      battery: "6,400 mAh • 80W FlashCharge",
+      camera: "50MP Sony IMX882 OIS + 8MP UW",
+      rating: 4.7,
+      reviews: 1290,
+      accent: "#2563eb",
+      variants: [
+        { ram: "8GB", storage: "128GB", color: "Raging Blue", price: 26999, mrp: 31999 },
+        { ram: "8GB", storage: "128GB", color: "Moonknight Titanium", price: 26999, mrp: 31999 },
+        { ram: "8GB", storage: "256GB", color: "Raging Blue", price: 28999, mrp: 33999 },
+        { ram: "8GB", storage: "256GB", color: "Moonknight Titanium", price: 28999, mrp: 33999 },
+        { ram: "12GB", storage: "256GB", color: "Raging Blue", price: 30999, mrp: 35999 },
+        { ram: "12GB", storage: "256GB", color: "Moonknight Titanium", price: 30999, mrp: 35999 }
+      ]
+    },
+    {
+      baseId: "iqoo-neo-9-pro",
+      name: "iQOO Neo 9 Pro 5G",
+      series: "Neo Series",
+      badge: "Editor's Pick",
+      display: "6.78\" 1.5K LTPO AMOLED (144Hz)",
+      chip: "Snapdragon 8 Gen 2",
+      battery: "5,160 mAh • 120W FlashCharge",
+      camera: "50MP Sony IMX920 OIS + 8MP UW",
+      rating: 4.7,
+      reviews: 6840,
+      accent: "#b91c1c",
+      variants: [
+        { ram: "8GB", storage: "128GB", color: "Fiery Red", price: 33999, mrp: 39999 },
+        { ram: "8GB", storage: "128GB", color: "Conqueror Black", price: 33999, mrp: 39999 },
+        { ram: "8GB", storage: "256GB", color: "Fiery Red", price: 35999, mrp: 41999 },
+        { ram: "8GB", storage: "256GB", color: "Conqueror Black", price: 35999, mrp: 41999 },
+        { ram: "12GB", storage: "256GB", color: "Fiery Red", price: 37999, mrp: 44999 },
+        { ram: "12GB", storage: "256GB", color: "Conqueror Black", price: 37999, mrp: 44999 }
+      ]
+    },
+    {
+      baseId: "iqoo-neo-7-pro",
+      name: "iQOO Neo 7 Pro 5G",
+      series: "Neo Series",
+      badge: "Top Deal",
+      display: "6.78\" FHD+ AMOLED (120Hz)",
+      chip: "Snapdragon 8+ Gen 1",
+      battery: "5,000 mAh • 120W FlashCharge",
+      camera: "50MP GN5 OIS + 8MP UW",
+      rating: 4.6,
+      reviews: 5410,
+      accent: "#f97316",
+      variants: [
+        { ram: "8GB", storage: "128GB", color: "Fearless Flame", price: 29999, mrp: 39999 },
+        { ram: "8GB", storage: "128GB", color: "Dark Storm", price: 29999, mrp: 39999 },
+        { ram: "12GB", storage: "256GB", color: "Fearless Flame", price: 32999, mrp: 42999 },
+        { ram: "12GB", storage: "256GB", color: "Dark Storm", price: 32999, mrp: 42999 }
+      ]
+    },
+    {
+      baseId: "iqoo-neo-7",
+      name: "iQOO Neo 7 5G",
+      series: "Neo Series",
+      badge: "Dimensity 8200",
+      display: "6.78\" FHD+ AMOLED (120Hz)",
+      chip: "MediaTek Dimensity 8200",
+      battery: "5,000 mAh • 120W FlashCharge",
+      camera: "64MP OIS + 2MP Bokeh + 2MP Macro",
+      rating: 4.5,
+      reviews: 7230,
+      accent: "#0284c7",
+      variants: [
+        { ram: "8GB", storage: "128GB", color: "Frost Blue", price: 24999, mrp: 34999 },
+        { ram: "8GB", storage: "128GB", color: "Interstellar Black", price: 24999, mrp: 34999 },
+        { ram: "12GB", storage: "256GB", color: "Frost Blue", price: 27999, mrp: 38999 },
+        { ram: "12GB", storage: "256GB", color: "Interstellar Black", price: 27999, mrp: 38999 }
+      ]
+    },
+    {
+      baseId: "iqoo-neo-6",
+      name: "iQOO Neo 6 5G",
+      series: "Neo Series",
+      badge: "Classic Value",
+      display: "6.62\" E4 AMOLED (120Hz)",
+      chip: "Snapdragon 870 5G",
+      battery: "4,700 mAh • 80W FlashCharge",
+      camera: "64MP OIS + 8MP UW + 2MP Macro",
+      rating: 4.5,
+      reviews: 8910,
+      accent: "#475569",
+      variants: [
+        { ram: "8GB", storage: "128GB", color: "Dark Nova", price: 22999, mrp: 34999 },
+        { ram: "8GB", storage: "128GB", color: "Cyber Rage", price: 22999, mrp: 34999 },
+        { ram: "12GB", storage: "256GB", color: "Dark Nova", price: 25999, mrp: 38999 },
+        { ram: "12GB", storage: "256GB", color: "Maverick Orange", price: 25999, mrp: 38999 }
+      ]
+    },
 
-  // === LAPTOPS & TABLETS ===
-  {
-    id: "macbook-air-m3",
-    asin: "B0CX23V2ZK",
-    searchQuery: "Apple MacBook Air 13-inch M3 16GB",
-    title: "Apple MacBook Air 13-inch (M3, 16GB RAM)",
-    brand: "Apple",
-    category: "laptops",
-    badge: "Editor's Pick",
-    price: 99990,
-    originalPrice: 114900,
-    rating: 4.9,
-    reviews: 6340,
-    artwork: "laptop",
-    accent: "#334155",
-    highlights: [
-      "13.6-inch Liquid Retina Display (500 nits)",
-      "Apple M3 8-Core CPU & 16GB Unified Memory",
-      "Up to 18 hours battery life, fanless silent design",
-      "MagSafe 3, 2x Thunderbolt, Wi-Fi 6E"
-    ],
-    specs: {
-      Display: "13.6\" Liquid Retina",
-      Chip: "Apple M3 (8-Core CPU)",
-      Memory: "16GB Unified / 256GB SSD",
-      Battery: "Up to 18 hrs"
+    // === Z SERIES ===
+    {
+      baseId: "iqoo-z9s-pro",
+      name: "iQOO Z9s Pro 5G",
+      series: "Z Series",
+      badge: "Best Seller",
+      display: "6.77\" 3D Curved AMOLED (120Hz)",
+      chip: "Snapdragon 7 Gen 3",
+      battery: "5,500 mAh • 80W FlashCharge",
+      camera: "50MP Sony IMX882 OIS + 8MP UW",
+      rating: 4.6,
+      reviews: 5120,
+      accent: "#d97706",
+      variants: [
+        { ram: "8GB", storage: "128GB", color: "Luxe Marble", price: 24999, mrp: 29999 },
+        { ram: "8GB", storage: "128GB", color: "Flamboyant Orange", price: 24999, mrp: 29999 },
+        { ram: "8GB", storage: "256GB", color: "Luxe Marble", price: 26999, mrp: 31999 },
+        { ram: "8GB", storage: "256GB", color: "Flamboyant Orange", price: 26999, mrp: 31999 },
+        { ram: "12GB", storage: "256GB", color: "Luxe Marble", price: 28999, mrp: 33999 },
+        { ram: "12GB", storage: "256GB", color: "Flamboyant Orange", price: 28999, mrp: 33999 }
+      ]
+    },
+    {
+      baseId: "iqoo-z9s",
+      name: "iQOO Z9s 5G",
+      series: "Z Series",
+      badge: "Curved AMOLED",
+      display: "6.77\" 3D Curved AMOLED (120Hz)",
+      chip: "MediaTek Dimensity 7300",
+      battery: "5,500 mAh • 44W FlashCharge",
+      camera: "50MP Sony IMX882 OIS + 2MP Bokeh",
+      rating: 4.5,
+      reviews: 4380,
+      accent: "#0f766e",
+      variants: [
+        { ram: "8GB", storage: "128GB", color: "Titanium Matte", price: 19999, mrp: 25999 },
+        { ram: "8GB", storage: "128GB", color: "Onyx Green", price: 19999, mrp: 25999 },
+        { ram: "8GB", storage: "256GB", color: "Titanium Matte", price: 21999, mrp: 27999 },
+        { ram: "8GB", storage: "256GB", color: "Onyx Green", price: 21999, mrp: 27999 },
+        { ram: "12GB", storage: "256GB", color: "Titanium Matte", price: 23999, mrp: 29999 },
+        { ram: "12GB", storage: "256GB", color: "Onyx Green", price: 23999, mrp: 29999 }
+      ]
+    },
+    {
+      baseId: "iqoo-z9",
+      name: "iQOO Z9 5G",
+      series: "Z Series",
+      badge: "Top Deal",
+      display: "6.67\" FHD+ AMOLED (120Hz)",
+      chip: "MediaTek Dimensity 7200",
+      battery: "5,000 mAh • 44W FlashCharge",
+      camera: "50MP Sony IMX882 OIS",
+      rating: 4.5,
+      reviews: 9420,
+      accent: "#15803d",
+      variants: [
+        { ram: "8GB", storage: "128GB", color: "Brushed Green", price: 18499, mrp: 24999 },
+        { ram: "8GB", storage: "128GB", color: "Graphene Blue", price: 18499, mrp: 24999 },
+        { ram: "8GB", storage: "256GB", color: "Brushed Green", price: 20499, mrp: 26999 },
+        { ram: "8GB", storage: "256GB", color: "Graphene Blue", price: 20499, mrp: 26999 }
+      ]
+    },
+    {
+      baseId: "iqoo-z9x",
+      name: "iQOO Z9x 5G",
+      series: "Z Series",
+      badge: "6000mAh Battery",
+      display: "6.72\" FHD+ LCD (120Hz)",
+      chip: "Snapdragon 6 Gen 1",
+      battery: "6,000 mAh • 44W FlashCharge",
+      camera: "50MP AI Camera + 2MP Depth",
+      rating: 4.4,
+      reviews: 11200,
+      accent: "#059669",
+      variants: [
+        { ram: "4GB", storage: "128GB", color: "Tornado Green", price: 12499, mrp: 17999 },
+        { ram: "4GB", storage: "128GB", color: "Storm Grey", price: 12499, mrp: 17999 },
+        { ram: "6GB", storage: "128GB", color: "Tornado Green", price: 13999, mrp: 18999 },
+        { ram: "6GB", storage: "128GB", color: "Storm Grey", price: 13999, mrp: 18999 },
+        { ram: "8GB", storage: "128GB", color: "Tornado Green", price: 15499, mrp: 20999 },
+        { ram: "8GB", storage: "128GB", color: "Storm Grey", price: 15499, mrp: 20999 }
+      ]
+    },
+    {
+      baseId: "iqoo-z9-lite",
+      name: "iQOO Z9 Lite 5G",
+      series: "Z Series",
+      badge: "Budget 5G",
+      display: "6.56\" HD+ (90Hz)",
+      chip: "MediaTek Dimensity 6300",
+      battery: "5,000 mAh • 15W Charging",
+      camera: "50MP Sony AI Camera",
+      rating: 4.3,
+      reviews: 6780,
+      accent: "#0ea5e9",
+      variants: [
+        { ram: "4GB", storage: "128GB", color: "Aqua Flow", price: 10499, mrp: 14499 },
+        { ram: "4GB", storage: "128GB", color: "Mocha Brown", price: 10499, mrp: 14499 },
+        { ram: "6GB", storage: "128GB", color: "Aqua Flow", price: 11499, mrp: 15499 },
+        { ram: "6GB", storage: "128GB", color: "Mocha Brown", price: 11499, mrp: 15499 }
+      ]
+    },
+    {
+      baseId: "iqoo-z7-pro",
+      name: "iQOO Z7 Pro 5G",
+      series: "Z Series",
+      badge: "Slimmest 5G",
+      display: "6.78\" 3D Curved AMOLED (120Hz)",
+      chip: "MediaTek Dimensity 7200",
+      battery: "4,600 mAh • 66W FlashCharge",
+      camera: "64MP AURA Light OIS",
+      rating: 4.5,
+      reviews: 12800,
+      accent: "#0369a1",
+      variants: [
+        { ram: "8GB", storage: "128GB", color: "Blue Lagoon", price: 20999, mrp: 26999 },
+        { ram: "8GB", storage: "128GB", color: "Graphite Matte", price: 20999, mrp: 26999 },
+        { ram: "8GB", storage: "256GB", color: "Blue Lagoon", price: 21999, mrp: 27999 },
+        { ram: "8GB", storage: "256GB", color: "Graphite Matte", price: 21999, mrp: 27999 }
+      ]
+    },
+    {
+      baseId: "iqoo-z7s",
+      name: "iQOO Z7s 5G",
+      series: "Z Series",
+      badge: "OIS Camera",
+      display: "6.38\" FHD+ AMOLED (90Hz)",
+      chip: "Snapdragon 695 5G",
+      battery: "4,500 mAh • 44W FlashCharge",
+      camera: "64MP OIS Ultra-Stable",
+      rating: 4.4,
+      reviews: 8450,
+      accent: "#1d4ed8",
+      variants: [
+        { ram: "6GB", storage: "128GB", color: "Norway Blue", price: 15999, mrp: 23999 },
+        { ram: "6GB", storage: "128GB", color: "Pacific Night", price: 15999, mrp: 23999 },
+        { ram: "8GB", storage: "128GB", color: "Norway Blue", price: 16999, mrp: 24999 },
+        { ram: "8GB", storage: "128GB", color: "Pacific Night", price: 16999, mrp: 24999 }
+      ]
+    },
+    {
+      baseId: "iqoo-z7",
+      name: "iQOO Z7 5G",
+      series: "Z Series",
+      badge: "Dimensity 920",
+      display: "6.38\" FHD+ AMOLED (90Hz)",
+      chip: "MediaTek Dimensity 920",
+      battery: "4,500 mAh • 44W FlashCharge",
+      camera: "64MP OIS + 2MP",
+      rating: 4.4,
+      reviews: 9120,
+      accent: "#2563eb",
+      variants: [
+        { ram: "6GB", storage: "128GB", color: "Norway Blue", price: 16499, mrp: 21999 },
+        { ram: "6GB", storage: "128GB", color: "Pacific Night", price: 16499, mrp: 21999 },
+        { ram: "8GB", storage: "128GB", color: "Norway Blue", price: 17499, mrp: 23999 },
+        { ram: "8GB", storage: "128GB", color: "Pacific Night", price: 17499, mrp: 23999 }
+      ]
+    },
+    {
+      baseId: "iqoo-z6-lite",
+      name: "iQOO Z6 Lite 5G",
+      series: "Z Series",
+      badge: "Entry 5G",
+      display: "6.58\" FHD+ (120Hz)",
+      chip: "Snapdragon 4 Gen 1",
+      battery: "5,000 mAh • 18W Fast Charge",
+      camera: "50MP Eye Autofocus",
+      rating: 4.2,
+      reviews: 21400,
+      accent: "#16a34a",
+      variants: [
+        { ram: "4GB", storage: "64GB", color: "Stellar Green", price: 11499, mrp: 15999 },
+        { ram: "4GB", storage: "64GB", color: "Mystic Night", price: 11499, mrp: 15999 },
+        { ram: "6GB", storage: "128GB", color: "Stellar Green", price: 12999, mrp: 19999 },
+        { ram: "6GB", storage: "128GB", color: "Mystic Night", price: 12999, mrp: 19999 }
+      ]
+    },
+    {
+      baseId: "iqoo-z6-pro",
+      name: "iQOO Z6 Pro 5G",
+      series: "Z Series",
+      badge: "66W Charge",
+      display: "6.44\" FHD+ AMOLED (90Hz)",
+      chip: "Snapdragon 778G 5G",
+      battery: "4,700 mAh • 66W FlashCharge",
+      camera: "64MP + 8MP UW + 2MP Macro",
+      rating: 4.4,
+      reviews: 10300,
+      accent: "#4338ca",
+      variants: [
+        { ram: "6GB", storage: "128GB", color: "Phantom Dusk", price: 19999, mrp: 27990 },
+        { ram: "6GB", storage: "128GB", color: "Legion Sky", price: 19999, mrp: 27990 },
+        { ram: "8GB", storage: "128GB", color: "Phantom Dusk", price: 21999, mrp: 29990 },
+        { ram: "8GB", storage: "128GB", color: "Legion Sky", price: 21999, mrp: 29990 },
+        { ram: "12GB", storage: "256GB", color: "Phantom Dusk", price: 24999, mrp: 32990 },
+        { ram: "12GB", storage: "256GB", color: "Legion Sky", price: 24999, mrp: 32990 }
+      ]
+    },
+    {
+      baseId: "iqoo-z6-5g",
+      name: "iQOO Z6 5G",
+      series: "Z Series",
+      badge: "120Hz FHD+",
+      display: "6.58\" FHD+ (120Hz)",
+      chip: "Snapdragon 695 5G",
+      battery: "5,000 mAh • 18W Charge",
+      camera: "50MP Eye AF + 2MP Macro",
+      rating: 4.3,
+      reviews: 18500,
+      accent: "#3b82f6",
+      variants: [
+        { ram: "4GB", storage: "128GB", color: "Chromatic Blue", price: 13999, mrp: 19990 },
+        { ram: "4GB", storage: "128GB", color: "Dynamo Black", price: 13999, mrp: 19990 },
+        { ram: "6GB", storage: "128GB", color: "Chromatic Blue", price: 14999, mrp: 20990 },
+        { ram: "6GB", storage: "128GB", color: "Dynamo Black", price: 14999, mrp: 20990 },
+        { ram: "8GB", storage: "128GB", color: "Chromatic Blue", price: 15999, mrp: 21990 },
+        { ram: "8GB", storage: "128GB", color: "Dynamo Black", price: 15999, mrp: 21990 }
+      ]
+    },
+    {
+      baseId: "iqoo-z5",
+      name: "iQOO Z5 5G",
+      series: "Z Series",
+      badge: "Liquid Cooling",
+      display: "6.67\" FHD+ (120Hz)",
+      chip: "Snapdragon 778G 5G",
+      battery: "5,000 mAh • 44W FlashCharge",
+      camera: "64MP GW3 + 8MP UW + 2MP",
+      rating: 4.5,
+      reviews: 14200,
+      accent: "#6366f1",
+      variants: [
+        { ram: "8GB", storage: "128GB", color: "Arctic Dawn", price: 18990, mrp: 26990 },
+        { ram: "8GB", storage: "128GB", color: "Mystic Space", price: 18990, mrp: 26990 },
+        { ram: "12GB", storage: "256GB", color: "Arctic Dawn", price: 21990, mrp: 29990 },
+        { ram: "12GB", storage: "256GB", color: "Mystic Space", price: 21990, mrp: 29990 }
+      ]
+    },
+    {
+      baseId: "iqoo-z3",
+      name: "iQOO Z3 5G",
+      series: "Z Series",
+      badge: "55W Charge",
+      display: "6.58\" FHD+ (120Hz)",
+      chip: "Snapdragon 768G 5G",
+      battery: "4,400 mAh • 55W FlashCharge",
+      camera: "64MP GW3 + 8MP UW + 2MP",
+      rating: 4.4,
+      reviews: 24900,
+      accent: "#0f172a",
+      variants: [
+        { ram: "6GB", storage: "128GB", color: "Ace Black", price: 15990, mrp: 22990 },
+        { ram: "6GB", storage: "128GB", color: "Cyber Blue", price: 15990, mrp: 22990 },
+        { ram: "8GB", storage: "128GB", color: "Ace Black", price: 17990, mrp: 24990 },
+        { ram: "8GB", storage: "128GB", color: "Cyber Blue", price: 17990, mrp: 24990 },
+        { ram: "8GB", storage: "256GB", color: "Ace Black", price: 19990, mrp: 26990 },
+        { ram: "8GB", storage: "256GB", color: "Cyber Blue", price: 19990, mrp: 26990 }
+      ]
     }
-  },
-  {
-    id: "ipad-air-m2",
-    asin: "B0D3J7FC1P",
-    searchQuery: "Apple iPad Air 11-inch M2 128GB",
-    title: "Apple iPad Air 11-inch (M2, 128GB)",
-    brand: "Apple",
-    category: "laptops",
-    badge: "Top Deal",
-    price: 54900,
-    originalPrice: 59900,
-    rating: 4.8,
-    reviews: 3910,
-    artwork: "tablet",
-    accent: "#2563eb",
-    highlights: [
-      "11-inch Liquid Retina Display with P3 Wide Color",
-      "Blazing-fast Apple M2 chip for pro apps & gaming",
-      "Landscape 12MP Ultra Wide Center Stage camera",
-      "Supports Apple Pencil Pro & Magic Keyboard"
-    ],
-    specs: {
-      Display: "11\" Liquid Retina",
-      Chip: "Apple M2",
-      Storage: "128GB",
-      Connectivity: "Wi-Fi 6E + USB-C"
-    }
-  },
+  ];
 
-  // === GAMING & DISPLAYS ===
-  {
-    id: "ps5-slim",
-    asin: "B0CL61F39H",
-    searchQuery: "PlayStation 5 Slim Console Disc",
-    title: "PlayStation 5 Console (Slim)",
-    brand: "Sony",
-    category: "gaming",
-    badge: "Best Seller",
-    price: 49990,
-    originalPrice: 54990,
-    rating: 4.9,
-    reviews: 15200,
-    artwork: "console",
-    accent: "#1d4ed8",
-    highlights: [
-      "1TB Ultra-High-Speed SSD for near-instant loads",
-      "4K 120Hz HDR output with Ray Tracing",
-      "DualSense Wireless Controller with Haptic Feedback",
-      "30% smaller volume with detachable disc drive"
-    ],
-    specs: {
-      Storage: "1TB Custom NVMe SSD",
-      Output: "Up to 4K @ 120Hz / 8K",
-      Audio: "Tempest 3D AudioTech",
-      Controller: "DualSense Included"
-    }
-  },
-  {
-    id: "lg-ultragear-oled",
-    asin: "B0CV24GQ9W",
-    searchQuery: "LG UltraGear 32 OLED 4K Gaming Monitor",
-    title: "LG UltraGear 32\" 4K OLED Gaming Monitor",
-    brand: "LG",
-    category: "gaming",
-    badge: "Pro Display",
-    price: 99990,
-    originalPrice: 124990,
-    rating: 4.7,
-    reviews: 740,
-    artwork: "monitor",
-    accent: "#7c3aed",
-    highlights: [
-      "32-inch 4K UHD OLED with Dual-Mode (240Hz / 480Hz FHD)",
-      "0.03ms GtG Response Time & DisplayHDR True Black 400",
-      "NVIDIA G-SYNC & AMD FreeSync Premium Pro",
-      "HDMI 2.1 + DisplayPort 1.4 + Pixel Sound"
-    ],
-    specs: {
-      Panel: "32\" 4K WOLED",
-      Refresh: "240Hz (4K) / 480Hz (FHD)",
-      Response: "0.03ms GtG",
-      Ports: "2x HDMI 2.1, 1x DP 1.4"
-    }
-  },
+  // Expand all iQOO models & variants into 108+ catalog items
+  const catalog = [];
+  IQOO_MODELS.forEach((m) => {
+    m.variants.forEach((v, idx) => {
+      const slug = `${m.baseId}-${v.ram.toLowerCase()}-${v.storage.toLowerCase()}-${v.color.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+      const categorySlug =
+        m.series === "Flagship"
+          ? "flagship"
+          : m.series === "Neo Series"
+          ? "neo"
+          : v.price < 15000
+          ? "budget"
+          : "z-series";
 
-  // === ACCESSORIES & CAMERAS ===
-  {
-    id: "anker-prime-27650",
-    asin: "B0BYP2F3SG",
-    searchQuery: "Anker Prime Power Bank 27650mAh 250W",
-    title: "Anker Prime 27,650mAh 250W Power Bank",
-    brand: "Anker",
-    category: "accessories",
-    badge: "Must-Have",
-    price: 12999,
-    originalPrice: 16999,
-    rating: 4.7,
-    reviews: 3250,
-    artwork: "powerbank",
-    accent: "#0ea5e9",
-    highlights: [
-      "250W Multi-Device PD 3.1 Fast Charging (2x USB-C + 1x USB-A)",
-      "99.54Wh Airline-Approved capacity for laptops & phones",
-      "Smart Digital Display + Bluetooth App Monitoring",
-      "170W Dual-Port Fast Recharge (0-100% in 37 mins)"
-    ],
-    specs: {
-      Capacity: "27,650mAh (99.54Wh)",
-      MaxOutput: "250W Total (140W Single)",
-      Ports: "2x USB-C, 1x USB-A",
-      Weight: "650g"
-    }
-  },
-  {
-    id: "logitech-mx-master-3s",
-    asin: "B0FB21526X",
-    searchQuery: "Logitech MX Master 3S Wireless Mouse",
-    title: "Logitech MX Master 3S Wireless Mouse",
-    brand: "Logitech",
-    category: "accessories",
-    badge: "Best Seller",
-    price: 8995,
-    originalPrice: 10995,
-    rating: 4.8,
-    reviews: 19800,
-    artwork: "mouse",
-    accent: "#334155",
-    highlights: [
-      "MagSpeed Electromagnetic Wheel (1,000 lines/sec)",
-      "8,000 DPI Darkfield Sensor tracks even on glass",
-      "90% Quieter Tactile Clicks + Ergonomic Thumb Rest",
-      "Multi-device Flow across 3 Windows/macOS machines"
-    ],
-    specs: {
-      Sensor: "8,000 DPI Optical",
-      Connectivity: "Bluetooth + Logi Bolt",
-      Battery: "Up to 70 days (USB-C)",
-      Weight: "141g"
-    }
-  },
-  {
-    id: "canon-eos-r50",
-    asin: "B0BTTVD66D",
-    searchQuery: "Canon EOS R50 Mirrorless Camera Kit",
-    title: "Canon EOS R50 Mirrorless Vlogging Kit",
-    brand: "Canon",
-    category: "accessories",
-    badge: "Creator Pick",
-    price: 64990,
-    originalPrice: 75995,
-    rating: 4.8,
-    reviews: 1490,
-    artwork: "camera",
-    accent: "#dc2626",
-    highlights: [
-      "24.2MP APS-C CMOS Sensor + DIGIC X Processor",
-      "Uncropped 4K 30fps oversampled from 6K",
-      "Dual Pixel CMOS AF II with Animal/Vehicle/Eye Detect",
-      "Includes RF-S 18-45mm f/4.5-6.3 IS STM Lens"
-    ],
-    specs: {
-      Sensor: "24.2MP APS-C CMOS",
-      Video: "4K 30p / FHD 120p",
-      Autofocus: "Dual Pixel CMOS AF II",
-      Weight: "375g (body)"
-    }
-  }
-];
+      catalog.push({
+        id: slug,
+        asin: "",
+        searchQuery: `${m.name} ${v.color} ${v.ram} RAM ${v.storage} Storage`,
+        title: `${m.name} (${v.color}, ${v.ram} RAM, ${v.storage})`,
+        brand: "iQOO",
+        series: m.series,
+        category: categorySlug,
+        badge: idx === 0 ? m.badge : `${v.ram}/${v.storage}`,
+        price: v.price,
+        originalPrice: v.mrp,
+        rating: m.rating,
+        reviews: m.reviews + idx * 17,
+        artwork: m.series === "Flagship" ? "phone-ultra" : "phone-pro",
+        accent: m.accent,
+        highlights: [
+          m.display,
+          m.chip,
+          m.camera,
+          m.battery
+        ],
+        specs: {
+          Series: m.series,
+          Display: m.display,
+          Processor: m.chip,
+          Memory: `${v.ram} RAM / ${v.storage}`,
+          Color: v.color,
+          Battery: m.battery
+        }
+      });
+    });
+  });
+
+  window.DEFAULT_PRODUCTS = catalog;
+})();
 
 // Crisp vector device illustrations so every product renders at retina quality with zero broken links
 window.renderDeviceArtwork = function renderDeviceArtwork(product) {
@@ -452,116 +540,21 @@ window.renderDeviceArtwork = function renderDeviceArtwork(product) {
   }
 
   const c = product.accent || "#2563eb";
-  const type = product.artwork || "phone-pro";
-
-  switch (type) {
-    case "phone-pro":
-    case "phone-ultra":
-    case "phone-pixel":
-    case "phone-oneplus":
-    case "phone-flip":
-      return `
-        <svg viewBox="0 0 180 160" width="160" height="145" aria-hidden="true">
-          <defs>
-            <linearGradient id="g-${product.id}" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${c}" />
-              <stop offset="100%" stop-color="#0f172a" />
-            </linearGradient>
-          </defs>
-          <rect x="48" y="10" width="84" height="140" rx="16" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
-          <rect x="54" y="16" width="72" height="128" rx="11" fill="url(#g-${product.id})"/>
-          ${type === "phone-pixel"
-            ? `<rect x="54" y="34" width="72" height="20" rx="6" fill="#0f172a" opacity="0.88"/><circle cx="72" cy="44" r="5" fill="#94a3b8"/><circle cx="90" cy="44" r="5" fill="#94a3b8"/>`
-            : `<rect x="76" y="21" width="28" height="7" rx="3.5" fill="#020617"/>`}
-          <circle cx="90" cy="90" r="24" fill="#ffffff" opacity="0.1"/>
-          <text x="90" y="128" text-anchor="middle" fill="#e2e8f0" font-size="9" font-weight="700" font-family="system-ui">${escapeHtmlAttr(product.brand.toUpperCase())}</text>
-        </svg>`;
-
-    case "headphones":
-      return `
-        <svg viewBox="0 0 180 160" width="160" height="145" aria-hidden="true">
-          <path d="M42 90 C42 40, 138 40, 138 90" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round"/>
-          <rect x="30" y="80" width="24" height="48" rx="12" fill="#0f172a" stroke="${c}" stroke-width="3"/>
-          <rect x="126" y="80" width="24" height="48" rx="12" fill="#0f172a" stroke="${c}" stroke-width="3"/>
-          <rect x="36" y="88" width="12" height="32" rx="6" fill="${c}" opacity="0.5"/>
-          <rect x="132" y="88" width="12" height="32" rx="6" fill="${c}" opacity="0.5"/>
-        </svg>`;
-
-    case "earbuds":
-      return `
-        <svg viewBox="0 0 180 160" width="160" height="145" aria-hidden="true">
-          <rect x="44" y="42" width="92" height="76" rx="24" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/>
-          <line x1="44" y1="68" x2="136" y2="68" stroke="#cbd5e1" stroke-width="2"/>
-          <circle cx="90" cy="88" r="4" fill="#10b981"/>
-          <circle cx="72" cy="56" r="9" fill="${c}" opacity="0.85"/>
-          <circle cx="108" cy="56" r="9" fill="${c}" opacity="0.85"/>
-        </svg>`;
-
-    case "laptop":
-      return `
-        <svg viewBox="0 0 200 160" width="175" height="145" aria-hidden="true">
-          <rect x="30" y="24" width="140" height="90" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
-          <rect x="37" y="31" width="126" height="76" rx="4" fill="${c}"/>
-          <path d="M16 116 L184 116 L192 126 C192 130, 188 132, 182 132 L18 132 C12 132, 8 130, 8 126 Z" fill="#94a3b8"/>
-          <rect x="82" y="118" width="36" height="4" rx="2" fill="#475569"/>
-        </svg>`;
-
-    case "tablet":
-      return `
-        <svg viewBox="0 0 180 160" width="160" height="145" aria-hidden="true">
-          <rect x="28" y="22" width="124" height="116" rx="12" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
-          <rect x="36" y="30" width="108" height="100" rx="6" fill="${c}"/>
-          <circle cx="90" cy="26" r="2" fill="#94a3b8"/>
-          <circle cx="90" cy="80" r="22" fill="#ffffff" opacity="0.14"/>
-        </svg>`;
-
-    case "monitor":
-      return `
-        <svg viewBox="0 0 200 160" width="175" height="145" aria-hidden="true">
-          <rect x="20" y="20" width="160" height="92" rx="6" fill="#0f172a" stroke="${c}" stroke-width="3"/>
-          <rect x="26" y="26" width="148" height="80" rx="3" fill="${c}" opacity="0.85"/>
-          <rect x="92" y="112" width="16" height="22" fill="#475569"/>
-          <rect x="64" y="134" width="72" height="7" rx="3.5" fill="#64748b"/>
-        </svg>`;
-
-    case "console":
-      return `
-        <svg viewBox="0 0 180 160" width="160" height="145" aria-hidden="true">
-          <path d="M62 18 L118 18 L124 142 L56 142 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
-          <rect x="76" y="18" width="28" height="124" fill="#0f172a"/>
-          <line x1="74" y1="22" x2="74" y2="138" stroke="${c}" stroke-width="3"/>
-          <line x1="106" y1="22" x2="106" y2="138" stroke="${c}" stroke-width="3"/>
-        </svg>`;
-
-    case "powerbank":
-      return `
-        <svg viewBox="0 0 180 160" width="160" height="145" aria-hidden="true">
-          <rect x="52" y="20" width="76" height="120" rx="12" fill="#0f172a" stroke="#475569" stroke-width="2"/>
-          <rect x="64" y="34" width="52" height="36" rx="6" fill="${c}" opacity="0.25" stroke="${c}" stroke-width="1.5"/>
-          <text x="90" y="56" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="800" font-family="system-ui">250W</text>
-          <rect x="70" y="124" width="14" height="6" rx="2" fill="#94a3b8"/>
-          <rect x="96" y="124" width="14" height="6" rx="2" fill="#94a3b8"/>
-        </svg>`;
-
-    case "mouse":
-      return `
-        <svg viewBox="0 0 180 160" width="160" height="145" aria-hidden="true">
-          <rect x="58" y="24" width="64" height="112" rx="32" fill="${c}" stroke="#64748b" stroke-width="2"/>
-          <line x1="90" y1="24" x2="90" y2="66" stroke="#0f172a" stroke-width="2"/>
-          <rect x="85" y="38" width="10" height="20" rx="5" fill="#94a3b8"/>
-        </svg>`;
-
-    case "camera":
-    default:
-      return `
-        <svg viewBox="0 0 180 160" width="160" height="145" aria-hidden="true">
-          <rect x="30" y="42" width="120" height="82" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-          <rect x="64" y="28" width="52" height="16" rx="5" fill="#0f172a"/>
-          <circle cx="96" cy="84" r="28" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="96" cy="84" r="18" fill="${c}" opacity="0.75"/>
-          <circle cx="136" cy="56" r="5" fill="#ef4444"/>
-        </svg>`;
-  }
+  return `
+    <svg viewBox="0 0 180 160" width="160" height="145" aria-hidden="true">
+      <defs>
+        <linearGradient id="g-${escapeHtmlAttr(product.id)}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${c}" />
+          <stop offset="100%" stop-color="#0f172a" />
+        </linearGradient>
+      </defs>
+      <rect x="48" y="10" width="84" height="140" rx="16" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+      <rect x="54" y="16" width="72" height="128" rx="11" fill="url(#g-${escapeHtmlAttr(product.id)})"/>
+      <rect x="76" y="21" width="28" height="7" rx="3.5" fill="#020617"/>
+      <circle cx="90" cy="78" r="22" fill="#ffffff" opacity="0.1"/>
+      <text x="90" y="82" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800" font-family="system-ui">iQOO 5G</text>
+      <text x="90" y="128" text-anchor="middle" fill="#cbd5e1" font-size="8" font-weight="600" font-family="system-ui">${escapeHtmlAttr((product.series || "5G").toUpperCase())}</text>
+    </svg>`;
 };
 
 function escapeHtmlAttr(str) {
