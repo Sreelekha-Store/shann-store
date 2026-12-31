@@ -400,10 +400,23 @@
     if (!product) return;
 
     const affUrl = buildAffiliateUrl(product);
+    const gallery = Array.isArray(product.images) && product.images.length > 1 ? product.images : [];
     $("#modalTitle").textContent = product.title;
     $("#productModalBody").innerHTML = `
       <div class="detail-grid">
-        <div class="detail-visual">${renderProductImage(product)}</div>
+        <div>
+          <div class="detail-visual" id="detailMainVisual">${renderProductImage(product)}</div>
+          ${
+            gallery.length
+              ? `<div class="detail-thumbs">${gallery
+                  .map(
+                    (src, idx) =>
+                      `<button type="button" class="thumb-btn ${idx === 0 ? "active" : ""}" data-thumb-src="${escapeHtml(src)}"><img src="${escapeHtml(src)}" alt="" loading="lazy" /></button>`
+                  )
+                  .join("")}</div>`
+              : ""
+          }
+        </div>
         <div>
           <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.5rem">
             ${product.brand ? `<span class="badge">${escapeHtml(product.brand)}</span>` : ""}
@@ -641,6 +654,14 @@
         await loadProducts();
       }
 
+      const thumbBtn = e.target.closest("[data-thumb-src]");
+      if (thumbBtn) {
+        const src = thumbBtn.dataset.thumbSrc;
+        const main = $("#detailMainVisual");
+        if (main) main.innerHTML = `<img src="${escapeHtml(src)}" alt="Product view" />`;
+        $$(".thumb-btn").forEach((b) => b.classList.toggle("active", b === thumbBtn));
+      }
+
       const closeModalBtn = e.target.closest("[data-close-modal]");
       if (closeModalBtn) document.getElementById(closeModalBtn.dataset.closeModal)?.close();
     });
@@ -748,6 +769,18 @@
         : "Enter a valid Amazon.in /dp/ URL or 10-character ASIN.";
     });
 
+    $("#manualImageUrl").addEventListener("input", (e) => {
+      const url = e.target.value.trim();
+      const box = $("#manualImagePreview");
+      if (!url) {
+        box.hidden = true;
+        box.innerHTML = "";
+        return;
+      }
+      box.hidden = false;
+      box.innerHTML = `<img src="${escapeHtml(url)}" alt="Image preview" onerror="this.replaceWith(Object.assign(document.createElement('small'),{textContent:'Could not load image from this URL.'}))" />`;
+    });
+
     $("#manualForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const asin = extractAsin($("#manualUrlOrAsin").value);
@@ -790,6 +823,8 @@
         }
 
         $("#manualForm").reset();
+        $("#manualImagePreview").hidden = true;
+        $("#manualImagePreview").innerHTML = "";
         $("#asinDetectedHint").textContent = "10-character ASIN will be extracted automatically.";
         $("#manualModal").close();
         showToast(`Added ${payload.title} (${asin})`);

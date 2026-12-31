@@ -29,6 +29,8 @@ const VALID_CATEGORIES = new Set([
 const CREATORS_RESOURCES = [
   "images.primary.large",
   "images.primary.medium",
+  "images.variants.large",
+  "images.variants.medium",
   "itemInfo.title",
   "itemInfo.byLineInfo",
   "itemInfo.features",
@@ -98,12 +100,19 @@ function normalizeAmazonItem(item, category = "electronics", partnerTag = "tharu
     item?.ItemInfo?.ByLineInfo?.Brand?.DisplayValue ||
     "";
 
-  const imageUrl =
+  const variantImages = (item?.images?.variants || item?.Images?.Variants || [])
+    .map((v) => v?.large?.url || v?.medium?.url || v?.Large?.URL || v?.Medium?.URL)
+    .filter(Boolean);
+
+  const primaryImageUrl =
     item?.images?.primary?.large?.url ||
     item?.images?.primary?.medium?.url ||
     item?.Images?.Primary?.Large?.URL ||
     item?.Images?.Primary?.Medium?.URL ||
+    variantImages[0] ||
     null;
+
+  const images = [...new Set([primaryImageUrl, ...variantImages].filter(Boolean))];
 
   const listing =
     item?.offersV2?.listings?.[0] ||
@@ -139,7 +148,8 @@ function normalizeAmazonItem(item, category = "electronics", partnerTag = "tharu
     title,
     brand,
     category: VALID_CATEGORIES.has(category) ? category : "electronics",
-    imageUrl,
+    imageUrl: primaryImageUrl,
+    images,
     price: typeof priceAmount === "number" ? priceAmount : null,
     originalPrice: typeof mrpAmount === "number" && mrpAmount > priceAmount ? mrpAmount : null,
     discountPercent: typeof discountPct === "number" && discountPct > 0 ? discountPct : null,
