@@ -6,6 +6,7 @@
     // === FLAGSHIP SERIES ===
     {
       baseId: "iqoo-13",
+      asin: "B07WHR9QZH",
       name: "iQOO 13 5G",
       series: "Flagship",
       badge: "Flagship Killer",
@@ -25,6 +26,7 @@
     },
     {
       baseId: "iqoo-12",
+      asin: "B0D77N245D",
       name: "iQOO 12 5G",
       series: "Flagship",
       badge: "Best Seller",
@@ -123,6 +125,7 @@
     // === NEO SERIES ===
     {
       baseId: "iqoo-neo-10r",
+      asin: "B0DW47CJBW",
       name: "iQOO Neo 10R 5G",
       series: "Neo Series",
       badge: "New Launch",
@@ -224,6 +227,7 @@
     // === Z SERIES ===
     {
       baseId: "iqoo-z9s-pro",
+      asin: "B07WHR9ZJ9",
       name: "iQOO Z9s Pro 5G",
       series: "Z Series",
       badge: "Best Seller",
@@ -245,6 +249,7 @@
     },
     {
       baseId: "iqoo-z9s",
+      asin: "B07WFPL9PB",
       name: "iQOO Z9s 5G",
       series: "Z Series",
       badge: "Curved AMOLED",
@@ -285,6 +290,7 @@
     },
     {
       baseId: "iqoo-z9x",
+      asin: "B07WHS4MC4",
       name: "iQOO Z9x 5G",
       series: "Z Series",
       badge: "6000mAh Battery",
@@ -306,6 +312,7 @@
     },
     {
       baseId: "iqoo-z9-lite",
+      asin: "B07WHQS4LB",
       name: "iQOO Z9 Lite 5G",
       series: "Z Series",
       badge: "Budget 5G",
@@ -499,7 +506,7 @@
 
       catalog.push({
         id: slug,
-        asin: "",
+        asin: m.asin || "",
         searchQuery: `${m.name} ${v.color} ${v.ram} RAM ${v.storage} Storage`,
         title: `${m.name} (${v.color}, ${v.ram} RAM, ${v.storage})`,
         brand: "iQOO",

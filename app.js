@@ -12,7 +12,7 @@
   const state = {
     tag: localStorage.getItem(STORAGE_KEYS.TAG) || "tharun36901-21",
     marketplace: localStorage.getItem(STORAGE_KEYS.MARKETPLACE) || "amazon.in",
-    linkMode: localStorage.getItem(STORAGE_KEYS.LINK_MODE) || "search",
+    linkMode: localStorage.getItem(STORAGE_KEYS.LINK_MODE) || "asin",
     importedProducts: loadJson(STORAGE_KEYS.IMPORTED, []),
     savedIds: new Set(loadJson(STORAGE_KEYS.SAVED, [])),
     compareIds: loadJson(STORAGE_KEYS.COMPARE, []),
